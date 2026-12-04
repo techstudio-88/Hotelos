@@ -19,7 +19,9 @@ export default function LoginPage() {
     if (!supabase) { setError("HotelOS authentication is not configured yet."); setBusy(false); return; }
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) { setError(error.message); setBusy(false); return; }
-    router.replace("/");
+    const {data:{user}}=await supabase.auth.getUser();
+    const {data:membership}=await supabase.from("hotel_members").select("property_id").eq("user_id",user?.id??"").eq("is_active",true).limit(1).maybeSingle();
+    router.replace(membership?.property_id?"/":"/setup");
   }
   async function googleSignIn() {
     const supabase = getSupabaseBrowserClient();
