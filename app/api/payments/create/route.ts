@@ -29,7 +29,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "The payment gateway could not create an order.", detail: payload?.message ?? null }, { status: 502 });
       }
       await supabase.from("payments").update({ gateway_order_id: payload.data.order_id, status: "pending" }).eq("id", payment.id);
-      return NextResponse.json({ mode: "gateway", order: payload.data });
+      return NextResponse.json({ mode: "gateway", order: payload.data, upiIntent: payload.data.upi_intent ?? payload.data.payment_url ?? null });
     }
 
     const upiId = process.env.NEXT_PUBLIC_UPI_ID ?? "8859985492@axl";
