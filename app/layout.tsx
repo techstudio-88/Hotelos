@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "HotelOS — Hospitality, in perfect rhythm",
-  description: "A premium hotel operations workspace for reservations, rooms, front desk, housekeeping, guests and payments.",
+  description: "A premium hotel operations workspace for reservations, rooms, front desk, housekeeping, guest services, procurement and property administration.",
   applicationName: "HotelOS",
   icons: { icon: "/icon.svg" },
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "HotelOS" },
