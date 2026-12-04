@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
   let event: any;
   try { event = JSON.parse(raw); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
-  if (typeof event.event_id !== "string" || typeof event.order_id !== "string" || typeof event.event !== "string") {
+  const orderId = typeof event.data?.order_id === "string" ? event.data.order_id : event.order_id;\n  if (typeof event.event_id !== "string" || typeof orderId !== "string" || typeof event.event !== "string") {
     return NextResponse.json({ error: "Missing event identity." }, { status: 400 });
   }
 
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     p_event_id: event.event_id,
     p_event_sequence: Number(event.event_sequence ?? 0),
     p_event_type: event.event,
-    p_gateway_order_id: event.order_id,
+    p_gateway_order_id: orderId,
     p_payload: event,
   });
   if (error) return NextResponse.json({ error: "Could not process the verified gateway event." }, { status: 500 });
