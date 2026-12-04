@@ -23,7 +23,8 @@ export async function POST(request: Request) {
 
   let event: any;
   try { event = JSON.parse(raw); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
-  const orderId = typeof event.data?.order_id === "string" ? event.data.order_id : event.order_id;\n  if (typeof event.event_id !== "string" || typeof orderId !== "string" || typeof event.event !== "string") {
+  const orderId = typeof event.data?.order_id === "string" ? event.data.order_id : event.order_id;
+  if (typeof event.event_id !== "string" || typeof orderId !== "string" || typeof event.event !== "string") {
     return NextResponse.json({ error: "Missing event identity." }, { status: 400 });
   }
 
