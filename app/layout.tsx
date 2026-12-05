@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "HotelOS" },
 };
 export const viewport: Viewport = {
-  themeColor: "#111f2c",
+  themeColor: "#7A2E1E",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
