@@ -21,7 +21,7 @@ export default function LoginPage() {
     if (error) { setError(error.message); setBusy(false); return; }
     const {data:{user}}=await supabase.auth.getUser();
     const {data:membership}=await supabase.from("hotel_members").select("property_id").eq("user_id",user?.id??"").eq("is_active",true).limit(1).maybeSingle();
-    router.replace(membership?.property_id?"/":"/setup");
+    router.replace(membership?.property_id?"/dashboard":"/setup");
   }
   async function googleSignIn() {
     const supabase = getSupabaseBrowserClient();
