@@ -146,13 +146,29 @@ export function getFeatureBlueprint(slug: string): FeatureBlueprint {
     placeholder: "Enter " + label.toLowerCase()
   });
   const fields = [field(a, "input_a"), field(b, "input_b"), field(c, "input_c"), field(d, "input_d")];
-  if (slug === "stay-dna" || slug === "guest-privacy-and-trust-centre" || slug === "dietary-cross-contact-approval" || slug === "ingredient-substitution-approval") {
-    fields[2] = { key: "input_c", label: c, type: "select", options: ["Not requested", "Requested", "Granted / approved", "Declined", "Withdrawn / revoked"] };
-  }
-  return {
-    objective: objectives[feature.suiteKey] ?? "Capture a traceable operational workflow.",
-    metric,
-    fields,
-    checklist: ["Confirm the source data before acting", "Assign one accountable owner and a due date", "Record the decision and supporting evidence"]
+
+
+export type FeatureSignal = { label: string; value: number; unit: string; interpretation: string } | null;
+export function getFeatureSignal(slug: string, values: Record<string, unknown>): FeatureSignal {
+  const n = (key: string) => {
+    const value = Number(values[key]);
+    return Number.isFinite(value) ? value : null;
   };
+  const ratio = (top: number, bottom: number) => bottom > 0 ? top / bottom : null;
+  const round = (value: number, digits = 2) => Number(value.toFixed(digits));
+  const rules: Record<string, () => FeatureSignal> = {
+    "package-profit-calculator": () => { const p=n("input_a"), c=n("input_b"); if(p===null||c===null||p<=0)return null; const profit=p-c;return {label:"Estimated contribution",value:round(profit),unit:"₹",interpretation:profit>=0?"Positive contribution before fixed overheads":"Package is priced below its variable fulfilment cost"}; },
+    "profit-per-occupied-room": () => { const r=n("input_a"),c=n("input_b"),o=n("input_c");const v=r!==null&&c!==null&&o!==null?ratio(r-c,o):null;return v===null?null:{label:"Profit per occupied room",value:round(v),unit:"₹ / occupied room",interpretation:v>=0?"Positive operating contribution on entered inputs":"Entered departmental cost exceeds room revenue"}; },
+    "menu-profitability-analytics": () => { const p=n("input_a"),c=n("input_b");if(p===null||c===null||p<=0)return null;const margin=(p-c)/p*100;return {label:"Item contribution margin",value:round(margin),unit:"%",interpretation:margin>=0?"Positive item contribution before overheads":"Ingredient cost exceeds selling price"}; },
+    "carbon-per-stay-estimator": () => { const e=n("input_a"),w=n("input_b"),rooms=n("input_c");const v=e!==null&&w!==null&&rooms!==null?ratio(e+w,rooms):null;return v===null?null:{label:"Carbon per occupied room night",value:round(v,3),unit:"kg CO₂e / room night",interpretation:"Calculated from the emissions and room-night values entered"}; },
+    "cashier-shift-reconciliation": () => { const expected=n("input_a"),counted=n("input_b");if(expected===null||counted===null)return null;const v=counted-expected;return {label:"Cash variance",value:round(v),unit:"₹",interpretation:v===0?"Cash count matches expected cash":v>0?"Cash overage needs review":"Cash shortage needs review"}; },
+    "vendor-invoice-matching": () => { const po=n("input_c"),invoice=n("input_d");if(po===null||invoice===null)return null;const v=invoice-po;return {label:"Invoice vs PO variance",value:round(v),unit:"₹",interpretation:v===0?"Invoice matches the purchase order amount":"Amount differs from the purchase order; review before approval"}; },
+    "linen-circulation-ledger": () => { const issued=n("input_b"),returned=n("input_c");if(issued===null||returned===null)return null;const v=issued-returned;return {label:"Unreturned linen",value:round(v),unit:"items",interpretation:v>0?"Linen remains outstanding for reconciliation":v<0?"Returned quantity exceeds issue quantity; verify counts":"Issue and return quantities match"}; },
+    "kitchen-food-waste-diary": () => { const waste=n("input_b"),covers=n("input_d");const v=waste!==null&&covers!==null?ratio(waste,covers):null;return v===null?null:{label:"Food waste per cover",value:round(v,3),unit:"entered weight unit / cover",interpretation:"Use a consistent weight unit for every diary entry"}; },
+    "workload-fairness-monitor": () => { const hours=n("input_c"),average=n("input_d");if(hours===null||average===null)return null;const v=hours-average;return {label:"Workload vs team average",value:round(v),unit:"hours",interpretation:Math.abs(v)<1?"Close to the entered team average":v>0?"Above the entered team average; review distribution":"Below the entered team average"}; },
+    "electricity-and-water-anomaly-alerts": () => { const base=n("input_b"),observed=n("input_c");const v=base!==null&&observed!==null?ratio(observed-base,base):null;return v===null?null:{label:"Consumption variance",value:round(v*100),unit:"%",interpretation:v>0.1?"Consumption is over 10% above baseline; investigate":v<-.1?"Consumption is over 10% below baseline; verify meter and occupancy":"Consumption is within 10% of baseline"}; },
+    "tax-change-preview": () => { const current=n("input_b"),proposed=n("input_c");if(current===null||proposed===null)return null;const v=proposed-current;return {label:"Tax rate change",value:round(v),unit:"percentage points",interpretation:v>0?"Proposed rate is higher":v<0?"Proposed rate is lower":"No rate change"}; },
+    "owner-portfolio-benchmarking": () => { const occ=n("input_c"),adr=n("input_d");const v=occ!==null&&adr!==null?ratio(occ*adr,100):null;return v===null?null:{label:"Calculated RevPAR",value:round(v),unit:"₹",interpretation:"Derived from the entered occupancy percentage and ADR"}; }
+  };
+  return rules[slug]?.() ?? null;
 }
