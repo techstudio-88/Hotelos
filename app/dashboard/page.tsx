@@ -11,8 +11,19 @@ type Booking={id:string;code:string;guest:string;room:string;checkIn:string;chec
 type Task={id:string;room:string;title:string;assigned:string;priority:string;status:string};
 const groups=[
 {label:"Workspace",items:[["Overview",LayoutDashboard],["Reservations",CalendarDays],["Rooms",BedDouble],["Front desk",DoorOpen],["Housekeeping",House],["Guests",Users]]},
-{label:"Management",items:[["Staff & shifts",UserRound],["Inventory",ClipboardList],["Reports & insights",BarChart3]]},
+{label:"Management",items:[["Payments & folios",Wallet],["Staff & shifts",UserRound],["Inventory",ClipboardList],["Reports & insights",BarChart3]]},
 {label:"Property",items:[["Settings",Settings]]}
+] as const;
+const operationalLinks=[
+ {label:"Guest requests",tab:"guest_requests",icon:Users,roles:["owner","manager","front_desk","concierge","staff"],module:"guest_requests"},
+ {label:"Guest services",tab:"services",icon:Sparkles,roles:["owner","manager","front_desk","concierge","staff"],module:"services"},
+ {label:"Maintenance desk",tab:"maintenance",icon:Wrench,roles:["owner","manager","maintenance"],module:"maintenance"},
+ {label:"Room inventory",tab:"room_types",icon:BedDouble,roles:["owner","manager","front_desk"],module:"rooms"},
+ {label:"Vendors & purchasing",tab:"procurement",icon:ClipboardList,roles:["owner","manager","finance"],module:"procurement"},
+ {label:"Rate plans",tab:"rates",icon:CalendarCheck,roles:["owner","manager","front_desk"],module:"rate_plans"},
+ {label:"Lost & found",tab:"lost_found",icon:ShieldCheck,roles:["owner","manager","front_desk","concierge"],module:"lost_found"},
+ {label:"Staff shifts",tab:"shifts",icon:Clock3,roles:["owner","manager","hr","staff"],module:"staff"},
+ {label:"Menu orders",tab:"menu_orders",icon:ShoppingBag,roles:["owner","manager","front_desk","restaurant","kitchen"],module:"menu"}
 ] as const;
 const cash=(n:number)=>"₹"+n.toLocaleString("en-IN");
 function Status({value}:{value:string}){const labels:Record<string,string>={occupied:"Occupied",available:"Available",reserved:"Reserved",cleaning:"Cleaning",maintenance:"Maintenance",confirmed:"Confirmed",checked_in:"Checked in",checked_out:"Checked out",pending:"Pending",in_progress:"In progress",blocked:"Blocked",completed:"Completed",paid:"Paid"};return <span className={"status "+value.replaceAll("_","-")}>{labels[value]??value}</span>}
