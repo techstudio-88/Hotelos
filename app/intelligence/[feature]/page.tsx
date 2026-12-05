@@ -26,7 +26,7 @@ export default function FeaturePage() {
   const p=useParams<{feature:string}>(), router=useRouter();
   const feature=findFeature(String(p.feature??"")), suite=feature?findSuite(feature.suiteKey):undefined;
   const blueprint=feature?getFeatureBlueprint(feature.slug):null;
-  const [property,setProperty]=useState(""),[role,setRole]=useState(""),[allowed,setAllowed]=useState(false),[busy,setBusy]=useState(true),[saving,setSaving]=useState(false);
+  const [property,setProperty]=useState(""),[role,setRole]=useState(""),[allowed,setAllowed]=useState(false),[canUpdate,setCanUpdate]=useState(false),[canDelete,setCanDelete]=useState(false),[canView,setCanView]=useState(false),[busy,setBusy]=useState(true),[saving,setSaving]=useState(false);
   const [rows,setRows]=useState<Row[]>([]),[q,setQ]=useState(""),[error,setError]=useState(""),[notice,setNotice]=useState(""),[editing,setEditing]=useState<string|null>(null);
   const [form,setForm]=useState({...blank}),[custom,setCustom]=useState<Record<string,string>>({});
   const load=useCallback(async()=>{
@@ -39,7 +39,7 @@ export default function FeaturePage() {
     if(trial&&!trial.is_platform_admin&&!trial.has_access){router.replace("/trial-expired");return;}
     setProperty(m.property_id);setRole(m.role);setAllowed((writers[suite.key]??[]).includes(m.role));
     const {data:mod}=await sb.from("property_modules").select("enabled").eq("property_id",m.property_id).eq("module_key",suite.key).maybeSingle();
-    if(mod&&!mod.enabled){setError("This intelligence suite is disabled by your property administrator.");setRows([]);setBusy(false);return;}
+    if(!canView && !isAdmin){setError("Your role does not have view access to this intelligence suite. Ask your property owner to grant access.");setRows([]);setBusy(false);return;}\n    if(!mod?.enabled){setError("This intelligence suite is disabled by your property administrator.");setRows([]);setBusy(false);return;}
     const {data,error}=await sb.from("hotel_intelligence_records").select("*").eq("property_id",m.property_id).eq("feature_key",feature.slug).order("created_at",{ascending:false}).limit(250);
     if(error)setError(error.message);else setRows(data??[]);setBusy(false);
   },[feature,suite,router]);
@@ -48,7 +48,7 @@ export default function FeaturePage() {
   const counts=useMemo(()=>({open:rows.filter(r=>!["completed","archived"].includes(r.status)).length,urgent:rows.filter(r=>["urgent","high"].includes(r.priority)&&!["completed","archived"].includes(r.status)).length,overdue:rows.filter(r=>r.due_at&&new Date(r.due_at)<new Date()&&!["completed","archived"].includes(r.status)).length,done:rows.filter(r=>r.status==="completed").length}),[rows]);
   function reset(){setForm({...blank});setCustom({});setEditing(null);}
   async function save(e:React.FormEvent){
-    e.preventDefault();if(!allowed||!feature||!suite||!blueprint)return;
+    e.preventDefault();if((editing?!canUpdate:!allowed)||!feature||!suite||!blueprint)return;
     const sb=getSupabaseBrowserClient();if(!sb)return;
     if(feature.slug==="stay-dna"&&form.consent_status!=="granted"){setError("Stay DNA requires explicit guest consent before saving a preference profile.");return;}
     if(feature.slug==="guest-privacy-and-trust-centre"&&form.consent_status==="not_requested"){setError("Record the guest privacy request or consent state before saving.");return;}
@@ -65,7 +65,7 @@ export default function FeaturePage() {
     setEditing(r.id);setForm({title:r.title??"",guest_name:r.guest_name??"",room_label:r.room_label??"",assigned_to:r.assigned_to??"",due_at:r.due_at?new Date(r.due_at).toISOString().slice(0,16):"",priority:r.priority??"normal",status:r.status??"open",amount:r.amount==null?"":String(r.amount),consent_status:r.consent_status??"not_requested",confidence:r.confidence==null?"":String(r.confidence),details:r.details??""});setCustom(r.payload??{});window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
   }
   async function update(id:string,status:string){const sb=getSupabaseBrowserClient();if(!sb)return;const {data,error}=await sb.from("hotel_intelligence_records").update({status,updated_at:new Date().toISOString()}).eq("id",id).eq("property_id",property).select("*").single();if(error)setError(error.message);else{setRows(x=>x.map(r=>r.id===id?data:r));setNotice("Workflow status updated.");}}
-  async function remove(id:string){if(!["owner","manager"].includes(role))return;const sb=getSupabaseBrowserClient();if(!sb)return;const {error}=await sb.from("hotel_intelligence_records").delete().eq("id",id).eq("property_id",property);if(error)setError(error.message);else{setRows(x=>x.filter(r=>r.id!==id));setNotice("Record deleted.");}}
+  async function remove(id:string){if(!canDelete)return;const sb=getSupabaseBrowserClient();if(!sb)return;const {error}=await sb.from("hotel_intelligence_records").delete().eq("id",id).eq("property_id",property);if(error)setError(error.message);else{setRows(x=>x.filter(r=>r.id!==id));setNotice("Record deleted.");}}
   if(!feature||!suite||!blueprint)return <main className="intel-shell"><div className="intel-empty">Feature not found. <Link href="/intelligence">Return to all features</Link></div></main>;
   return <main className="intel-shell">
     <header className="intel-top"><Link href="/intelligence"><ArrowLeft size={16}/> All 100 features</Link><b>HOTEL<span>OS</span></b><span>{suite.title.toUpperCase()}</span></header>
@@ -82,11 +82,11 @@ export default function FeaturePage() {
             <h3>{r.title}</h3><p>{r.details||"No additional notes provided."}</p>
             {r.payload&&Object.keys(r.payload).length>0&&<div className="intel-custom-data">{blueprint.fields.map(f=>r.payload[f.key]!=null&&r.payload[f.key]!==""?<span key={f.key}><small>{f.label}</small><b>{String(r.payload[f.key])}</b></span>:null)}</div>}
             <div className="intel-record-meta">{r.guest_name&&<span><UserRound size={13}/>{r.guest_name}</span>}{r.room_label&&<span>Room / area: {r.room_label}</span>}{r.assigned_to&&<span>Owner: {r.assigned_to}</span>}{r.due_at&&<span><CalendarClock size={13}/>{new Date(r.due_at).toLocaleString("en-IN")}</span>}{r.amount!==null&&<span>₹{Number(r.amount).toLocaleString("en-IN")}</span>}{r.confidence!==null&&<span>Confidence {r.confidence}%</span>}{r.consent_status!=="not_requested"&&<span>Consent: {r.consent_status}</span>}</div>
-            <div className="intel-record-actions"><label>Status <select value={r.status} disabled={!allowed} onChange={e=>update(r.id,e.target.value)}>{statuses.map(s=><option key={s} value={s}>{s.replaceAll("_"," ")}</option>)}</select></label>{allowed&&<button onClick={()=>edit(r)} aria-label="Edit record"><Pencil size={14}/> Edit</button>}{["owner","manager"].includes(role)&&<button onClick={()=>remove(r.id)} aria-label="Delete record"><Trash2 size={14}/></button>}</div>
+            <div className="intel-record-actions"><label>Status <select value={r.status} disabled={!canUpdate} onChange={e=>update(r.id,e.target.value)}>{statuses.map(s=><option key={s} value={s}>{s.replaceAll("_"," ")}</option>)}</select></label>{canUpdate&&<button onClick={()=>edit(r)} aria-label="Edit record"><Pencil size={14}/> Edit</button>}{canDelete&&<button onClick={()=>remove(r.id)} aria-label="Delete record"><Trash2 size={14}/></button>}</div>
           </article>):<div className="intel-empty"><Activity size={25}/><b>No records yet</b><span>Create the first {feature.name.toLowerCase()} workflow for this property.</span></div>}</div>
         </section>
         <aside className="intel-create-panel"><div className="intel-create-head"><span className="admin-kicker">{editing?"EDIT WORKFLOW":"QUICK ENTRY · "+feature.number+"/100"}</span><h2>{editing?"Update record":"Create workflow"}</h2><p>Capture feature-specific evidence, accountability and the next action.</p></div>
-          {allowed?<form className="intel-form" onSubmit={save}>
+          {(allowed||canUpdate)?<form className="intel-form" onSubmit={save}>
             <label>Workflow title<input required minLength={2} maxLength={140} value={form.title} onChange={e=>setForm(x=>({...x,title:e.target.value}))} placeholder={feature.name+" · e.g. Room 204"}/></label>
             <div className="intel-form-grid"><label>Guest / contact<input value={form.guest_name} onChange={e=>setForm(x=>({...x,guest_name:e.target.value}))}/></label><label>Room / area<input value={form.room_label} onChange={e=>setForm(x=>({...x,room_label:e.target.value}))}/></label><label>Accountable owner<input value={form.assigned_to} onChange={e=>setForm(x=>({...x,assigned_to:e.target.value}))}/></label><label>Due date<input type="datetime-local" value={form.due_at} onChange={e=>setForm(x=>({...x,due_at:e.target.value}))}/></label><label>Priority<select value={form.priority} onChange={e=>setForm(x=>({...x,priority:e.target.value}))}>{["low","normal","high","urgent"].map(x=><option key={x}>{x}</option>)}</select></label><label>Status<select value={form.status} onChange={e=>setForm(x=>({...x,status:e.target.value}))}>{statuses.map(x=><option key={x}>{x}</option>)}</select></label></div>
             <div className="intel-specific-fields"><span className="admin-kicker">FEATURE-SPECIFIC DATA</span>{blueprint.fields.map(f=><label key={f.key}>{f.label}{f.type==="select"?<select value={custom[f.key]??""} onChange={e=>setCustom(x=>({...x,[f.key]:e.target.value}))}><option value="">Select…</option>{(f.options??[]).map(o=><option key={o}>{o}</option>)}</select>:<input type={f.type==="date"?"date":f.type==="number"?"number":"text"} step={f.type==="number"?"any":undefined} value={custom[f.key]??""} onChange={e=>setCustom(x=>({...x,[f.key]:e.target.value}))} placeholder={f.placeholder}/>}</label>)}</div>
