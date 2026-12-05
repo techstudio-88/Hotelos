@@ -43,7 +43,6 @@ export default function FeaturePage() {
       sb.from("property_modules").select("enabled").eq("property_id",m.property_id).eq("module_key",suite.key).maybeSingle(),
       sb.from("property_role_permissions").select("can_view,can_create,can_update,can_delete").eq("property_id",m.property_id).eq("role",m.role).eq("module_key",suite.key).maybeSingle()
     ]);
-    setCanView(isAdmin||!!permission?.can_view);
     setAllowed(isAdmin||!!permission?.can_create);
     setCanUpdate(isAdmin||!!permission?.can_update);
     setCanDelete(isAdmin||!!permission?.can_delete);
