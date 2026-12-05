@@ -5,7 +5,8 @@ import {motion,useReducedMotion,type Variants} from "framer-motion";
 import {ArrowRight,ArrowUpRight,BarChart3,BedDouble,CalendarCheck,Check,ChevronRight,ClipboardCheck,Clock3,DoorOpen,House,KeyRound,LayoutDashboard,Menu,ShieldCheck,Sparkles,Users,WalletCards,Wrench,X,Building2,ConciergeBell} from "lucide-react";
 const rise:Variants={hidden:{opacity:0,y:25},show:{opacity:1,y:0,transition:{duration:.65,ease:"easeOut"}}};
 const stagger:Variants={hidden:{},show:{transition:{staggerChildren:.1}}};
-const features=[
+const featureRows=[
+[
 ["Reservations & stays","Manage arrivals, departures, room changes, extensions and cancellations.",CalendarCheck],
 ["Front desk","Check-ins, check-outs, room assignment, guest folios and walk-ins.",DoorOpen],
 ["Housekeeping","Live room status, cleaning queues, inspections and staff assignments.",House],
@@ -14,6 +15,17 @@ const features=[
 ["Team & permissions","Role-specific workspaces with clear access and accountability.",ShieldCheck],
 ["Inventory & maintenance","Track stock, vendors, purchase requests and maintenance jobs.",Wrench],
 ["Property customization","Customize modules, navigation, brand colors and team permissions.",Building2]
+],
+[
+["Room & rate plans","Build room types, rate rules, seasonal pricing and availability.",BedDouble],
+["Guest communication","Keep messages, special requests and service updates together.",Users],
+["Booking channels","Coordinate direct bookings, walk-ins and channel reservations.",CalendarCheck],
+["Billing & folios","Track guest charges, deposits, invoices and checkout balances.",WalletCards],
+["Night audit","Review daily totals, close business dates and reconcile activity.",ClipboardCheck],
+["Vendor management","Organize suppliers, purchase orders and delivery records.",Building2],
+["Maintenance desk","Assign repair jobs, track priority and return rooms to service.",Wrench],
+["Reports & exports","Create operational summaries and export property data.",LayoutDashboard]
+]
 ] as const;
 export default function LandingPage(){
  const [menuOpen,setMenuOpen]=useState(false);const reduceMotion=useReducedMotion();
@@ -51,9 +63,16 @@ export default function LandingPage(){
   <div className="tm-hero-foot"><span>PROPERTY OPERATIONS</span><i/><span>GUEST EXPERIENCE</span><i/><span>TEAM CLARITY</span><i/><span>BUILT TO GROW</span></div>
  </section>
  <section className="tm-platform" id="platform"><div className="tm-section-heading"><span className="tm-eyebrow">THE COMPLETE PROPERTY WORKSPACE</span><h2>Less switching.<br/><em>More hospitality.</em></h2><p>Bring the moving parts of your hotel into one thoughtful system. Each team sees the work that matters, while owners and managers keep the full picture.</p></div>
-  <motion.div className="tm-feature-grid" initial="hidden" whileInView="show" viewport={{once:true,amount:.12}} variants={stagger}>
-   {features.map(([title,desc,Icon],i)=><motion.article key={title} variants={rise} className="tm-feature-card"><div className="tm-feature-top"><span className={"tm-feature-icon "+(["gold","blue","green","pink","wine","dark"][i%6])}><Icon size={20}/></span><small>0{i+1}</small></div><h3>{title}</h3><p>{desc}</p><ChevronRight className="tm-feature-arrow" size={17}/></motion.article>)}
-  </motion.div>
+  <div className="tm-feature-rails" aria-label="HotelOS platform features">
+   {featureRows.map((row,rowIndex)=><div className={`tm-feature-rail tm-feature-rail-${rowIndex+1}`} key={rowIndex}>
+    <div className="tm-feature-track">
+     {[...row,...row].map(([title,desc,Icon],i)=><motion.article key={`${rowIndex}-${i}`} className="tm-feature-card" whileHover={{y:-8,scale:1.025}} transition={{type:"spring",stiffness:260,damping:18}} aria-hidden={i>=row.length}>
+      <div className="tm-feature-top"><span className={"tm-feature-icon "+(["gold","blue","green","pink","wine","dark"][i%6])}><Icon size={20}/></span><small>0{(i%8)+1}</small></div><h3>{title}</h3><p>{desc}</p><ChevronRight className="tm-feature-arrow" size={17}/>
+     </motion.article>)}
+    </div>
+   </div>)}
+  </div>
+  <div className="tm-rail-note"><span className="tm-rail-live"/> 16 connected capabilities <i/> Two seamless feature streams <i/> Built around every stay</div>
  </section>
  <section className="tm-showcase" id="workflow"><div className="tm-showcase-inner"><div className="tm-showcase-copy"><span className="tm-eyebrow">FROM ARRIVAL TO CHECK-OUT</span><h2>A smoother stay<br/><em>starts behind the scenes.</em></h2><p>HotelOS connects the guest journey with the daily work of your property. Teams stay aligned, handovers stay visible and nothing important gets buried in a chat.</p><div className="tm-flow-list"><div><span>01</span><b>Before arrival</b><small>Reservations, guest details, room readiness and special requests.</small></div><div><span>02</span><b>During the stay</b><small>Front desk, guest services, housekeeping and folio updates.</small></div><div><span>03</span><b>After departure</b><small>Check-out, room turnover, reconciliation and insights.</small></div></div><Link href="/signup" className="tm-text-link">Start your trial <ArrowRight size={15}/></Link></div>
   <div className="tm-phone-stage"><div className="tm-phone-glow"/><div className="tm-phone"><div className="tm-phone-notch"/><div className="tm-phone-screen"><div className="tm-phone-cover"><span>WELCOME TO</span><b>The Grand<br/>Meridian</b><small>YOUR STAY, THOUGHTFULLY HOSTED</small></div><div className="tm-phone-body"><div className="tm-phone-welcome"><b>Good evening, Alex</b><small>Your room is ready. Enjoy every moment.</small></div><div className="tm-food-card"><div className="tm-food-art"><BedDouble size={24}/></div><span><b>Deluxe King Room</b><small>Room 204 · 2 nights</small><strong>READY</strong></span></div><div className="tm-food-card"><div className="tm-food-art art-two"><ConciergeBell size={24}/></div><span><b>Need anything?</b><small>Request service or assistance</small><strong>GUEST SERVICES</strong></span></div><div className="tm-phone-cart"><span>Guest assistance</span><b>Request help <ArrowUpRight size={12}/></b></div></div></div></div><div className="tm-scan-chip"><Clock3 size={17}/><span><b>Every handover, visible</b><small>One shared operational timeline</small></span></div><div className="tm-sync-chip"><i/> Guest request routed to the right team</div></div>
