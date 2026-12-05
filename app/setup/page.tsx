@@ -21,7 +21,7 @@ export default function PropertySetupPage(){
       const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+user.id.slice(0,6);
       const {data:propertyId,error:rpcError}=await supabase.rpc("create_hotel_property",{p_name:name.trim(),p_slug:slug,p_city:city.trim()||null});
       if(rpcError||!propertyId)throw new Error(rpcError?.message??"Property could not be created.");
-      router.replace("/");
+      router.replace("/dashboard");
       router.refresh();
     }catch(e){setError(e instanceof Error?e.message:"Unable to create property.");setBusy(false)}
   }
