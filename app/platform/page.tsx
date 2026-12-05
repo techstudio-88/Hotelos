@@ -7,7 +7,7 @@ import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 type Property={id:string;name:string;city:string|null;created_at:string};
 type Subscription={property_id:string;status:string;trial_ends_at:string|null;current_period_end:string|null};
 type Row=Property & {subscription?:Subscription};
-const fmt=(v:string|null)=>v?new Date(v).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—";
+const fmt=(v:string|null|undefined)=>v?new Date(v).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—";
 const days=(v:string|null)=>v?Math.max(0,Math.ceil((new Date(v).getTime()-Date.now())/86400000)):0;
 export default function PlatformAdminPage(){
  const router=useRouter();const [rows,setRows]=useState<Row[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [notice,setNotice]=useState("");const [busy,setBusy]=useState("");const [mobileOpen,setMobileOpen]=useState(false);const [query,setQuery]=useState("");const [filter,setFilter]=useState("all");const [email,setEmail]=useState("");
