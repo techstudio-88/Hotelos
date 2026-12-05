@@ -54,7 +54,8 @@ export default function FeaturePage() {
   },[feature,suite,router]);
   useEffect(()=>{load();},[load]);
   const filtered=useMemo(()=>rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase())),[rows,q]);
-  const counts=useMemo(()=>({open:rows.filter(r=>!["completed","archived"].includes(r.status)).length,urgent:rows.filter(r=>["urgent","high"].includes(r.priority)&&!["completed","archived"].includes(r.status)).length,overdue:rows.filter(r=>r.due_at&&new Date(r.due_at)<new Date()&&!["completed","archived"].includes(r.status)).length,done:rows.filter(r=>r.status==="completed").length}),[rows]);\n  const liveSignal=getFeatureSignal(feature?.slug??"",custom);
+  const counts=useMemo(()=>({open:rows.filter(r=>!["completed","archived"].includes(r.status)).length,urgent:rows.filter(r=>["urgent","high"].includes(r.priority)&&!["completed","archived"].includes(r.status)).length,overdue:rows.filter(r=>r.due_at&&new Date(r.due_at)<new Date()&&!["completed","archived"].includes(r.status)).length,done:rows.filter(r=>r.status==="completed").length}),[rows]);
+  const liveSignal=getFeatureSignal(feature?.slug??"",custom);
   function reset(){setForm({...blank});setCustom({});setEditing(null);}
   async function save(e:React.FormEvent){
     e.preventDefault();if((editing?!canUpdate:!allowed)||!feature||!suite||!blueprint)return;
