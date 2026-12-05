@@ -344,3 +344,9 @@
 
 .folio-card{border:1px solid #e8e1d6;border-radius:12px;padding:16px;margin:12px 0;background:#fffdfa}.folio-card-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.folio-card-head>div:first-child{display:grid;gap:5px}.folio-card-head>div:first-child>b{font-size:12px}.folio-card-head>div:first-child>small{font-size:9px;color:#8a918a}.folio-card-head>div:last-child{display:flex;align-items:center;gap:10px}.folio-card-head strong{font-size:15px;color:#9b7540}.folio-lines{border-top:1px solid #eee8dd;border-bottom:1px solid #eee8dd;margin:12px 0;padding:10px 0;display:grid;gap:8px}.folio-lines>div{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#5f6c66}.folio-lines small{color:#92988f}.folio-totals{display:flex;justify-content:flex-end;gap:17px;flex-wrap:wrap;font-size:9px;color:#7b847e}.folio-totals b{color:#25393d;font-size:11px}
 @media(max-width:600px){.folio-card{padding:12px}.folio-card-head{align-items:flex-start;flex-direction:column}.folio-card-head>div:last-child{width:100%;justify-content:space-between}.folio-totals{justify-content:space-between;gap:8px}}
+
+
+.workspace-role-control{display:flex;align-items:center;gap:6px}
+.role-manage-link{font-size:9px;color:#bfa06d;text-decoration:none;border:1px solid #bfa06d55;border-radius:7px;padding:6px 7px;white-space:nowrap}
+.role-manage-link:hover{background:#bfa06d18}
+@media(max-width:760px){.workspace-role-control{gap:4px}.role-manage-link{font-size:8px;padding:5px}}
