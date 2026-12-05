@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState,type FormEvent,type ReactNode} from "react";
 import {AnimatePresence,motion} from "framer-motion";
-import {ArrowRight,ArrowUpRight,BarChart3,BedDouble,Bell,CalendarCheck,CalendarDays,CheckCircle2,ChevronDown,ClipboardList,Clock3,Copy,CreditCard,DoorOpen,Download,Filter,House,KeyRound,LayoutDashboard,LogOut,Menu,MoreHorizontal,Plus,QrCode,Search,Settings,ShieldCheck,Sparkles,Users,Wallet,Wrench,X,UserRound,Building2} from "lucide-react";
+import {ArrowRight,ArrowUpRight,BarChart3,BedDouble,Bell,CalendarCheck,CalendarDays,CheckCircle2,ChevronDown,ClipboardList,Clock3,Copy,CreditCard,DoorOpen,Download,Filter,House,KeyRound,LayoutDashboard,LogOut,Menu,MoreHorizontal,Plus,QrCode,Search,Settings,ShieldCheck,Sparkles,Users,Wallet,Wrench,X,UserRound,Building2,ShoppingBag,UtensilsCrossed} from "lucide-react";
 import {QRCodeSVG} from "qrcode.react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 import Link from "next/link";
