@@ -37,9 +37,18 @@ export default function FeaturePage() {
     if(!m?.property_id){router.replace("/setup");return;}
     const {data:trial}=await sb.rpc("get_my_hotel_subscription");
     if(trial&&!trial.is_platform_admin&&!trial.has_access){router.replace("/trial-expired");return;}
-    setProperty(m.property_id);setRole(m.role);setAllowed((writers[suite.key]??[]).includes(m.role));
-    const {data:mod}=await sb.from("property_modules").select("enabled").eq("property_id",m.property_id).eq("module_key",suite.key).maybeSingle();
-    if(!canView && !isAdmin){setError("Your role does not have view access to this intelligence suite. Ask your property owner to grant access.");setRows([]);setBusy(false);return;}\n    if(!mod?.enabled){setError("This intelligence suite is disabled by your property administrator.");setRows([]);setBusy(false);return;}
+    setProperty(m.property_id);setRole(m.role);
+    const isAdmin=["owner","manager"].includes(m.role);
+    const [{data:mod},{data:permission}]=await Promise.all([
+      sb.from("property_modules").select("enabled").eq("property_id",m.property_id).eq("module_key",suite.key).maybeSingle(),
+      sb.from("property_role_permissions").select("can_view,can_create,can_update,can_delete").eq("property_id",m.property_id).eq("role",m.role).eq("module_key",suite.key).maybeSingle()
+    ]);
+    setCanView(isAdmin||!!permission?.can_view);
+    setAllowed(isAdmin||!!permission?.can_create);
+    setCanUpdate(isAdmin||!!permission?.can_update);
+    setCanDelete(isAdmin||!!permission?.can_delete);
+    if(!isAdmin&&!permission?.can_view){setError("Your role does not have view access to this intelligence suite. Ask your property owner to grant access.");setRows([]);setBusy(false);return;}
+    if(!mod?.enabled){setError("This intelligence suite is disabled by your property administrator.");setRows([]);setBusy(false);return;}
     const {data,error}=await sb.from("hotel_intelligence_records").select("*").eq("property_id",m.property_id).eq("feature_key",feature.slug).order("created_at",{ascending:false}).limit(250);
     if(error)setError(error.message);else setRows(data??[]);setBusy(false);
   },[feature,suite,router]);
