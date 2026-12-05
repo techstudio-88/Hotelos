@@ -146,7 +146,8 @@ export function getFeatureBlueprint(slug: string): FeatureBlueprint {
     placeholder: "Enter " + label.toLowerCase()
   });
   const fields = [field(a, "input_a"), field(b, "input_b"), field(c, "input_c"), field(d, "input_d")];
-
+  return { objective: objectives[feature.suiteKey] ?? "Capture a traceable operational workflow.", metric, fields, checklist: ["Confirm the source data before acting", "Assign one accountable owner and a due date", "Record the decision and supporting evidence"] };
+}
 
 export type FeatureSignal = { label: string; value: number; unit: string; interpretation: string } | null;
 export function getFeatureSignal(slug: string, values: Record<string, unknown>): FeatureSignal {
