@@ -1,0 +1,1 @@
+-- Applied to the connected HotelOS Supabase project as migration hotelos_100_intelligence_suites.
