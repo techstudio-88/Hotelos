@@ -59,3 +59,59 @@ alter table public.hotel_intelligence_records add constraint hotel_intelligence_
     (feature_key <> 'stay-dna' or consent_status = 'granted')
     and (feature_key <> 'guest-privacy-and-trust-centre' or consent_status <> 'not_requested')
   );
+
+-- Enforce the property's role permission matrix at the database boundary.
+drop policy if exists "members read enabled intelligence records" on public.hotel_intelligence_records;
+drop policy if exists "authorized teams create intelligence records" on public.hotel_intelligence_records;
+drop policy if exists "authorized teams update intelligence records" on public.hotel_intelligence_records;
+drop policy if exists "owners delete intelligence records" on public.hotel_intelligence_records;
+drop policy if exists "role permissions read intelligence records" on public.hotel_intelligence_records;
+drop policy if exists "role permissions create intelligence records" on public.hotel_intelligence_records;
+drop policy if exists "role permissions update intelligence records" on public.hotel_intelligence_records;
+drop policy if exists "role permissions delete intelligence records" on public.hotel_intelligence_records;
+
+create policy "role permissions read intelligence records"
+on public.hotel_intelligence_records for select to authenticated
+using (
+  public.is_hotel_member(property_id)
+  and exists (select 1 from public.property_modules pm where pm.property_id=hotel_intelligence_records.property_id and pm.module_key=hotel_intelligence_records.suite_key and pm.enabled)
+  and (public.has_hotel_role(property_id,array['owner','manager']) or exists (
+    select 1 from public.hotel_members hm join public.property_role_permissions rp on rp.property_id=hm.property_id and rp.role=hm.role
+    where hm.property_id=hotel_intelligence_records.property_id and hm.user_id=(select auth.uid()) and hm.is_active
+      and rp.module_key=hotel_intelligence_records.suite_key and rp.can_view))
+);
+create policy "role permissions create intelligence records"
+on public.hotel_intelligence_records for insert to authenticated
+with check (
+  created_by=(select auth.uid())
+  and exists (select 1 from public.property_modules pm where pm.property_id=hotel_intelligence_records.property_id and pm.module_key=hotel_intelligence_records.suite_key and pm.enabled)
+  and (public.has_hotel_role(property_id,array['owner','manager']) or exists (
+    select 1 from public.hotel_members hm join public.property_role_permissions rp on rp.property_id=hm.property_id and rp.role=hm.role
+    where hm.property_id=hotel_intelligence_records.property_id and hm.user_id=(select auth.uid()) and hm.is_active
+      and rp.module_key=hotel_intelligence_records.suite_key and rp.can_create))
+);
+create policy "role permissions update intelligence records"
+on public.hotel_intelligence_records for update to authenticated
+using (
+  public.is_hotel_member(property_id)
+  and exists (select 1 from public.property_modules pm where pm.property_id=hotel_intelligence_records.property_id and pm.module_key=hotel_intelligence_records.suite_key and pm.enabled)
+  and (public.has_hotel_role(property_id,array['owner','manager']) or exists (
+    select 1 from public.hotel_members hm join public.property_role_permissions rp on rp.property_id=hm.property_id and rp.role=hm.role
+    where hm.property_id=hotel_intelligence_records.property_id and hm.user_id=(select auth.uid()) and hm.is_active
+      and rp.module_key=hotel_intelligence_records.suite_key and rp.can_update))
+)
+with check (
+  public.is_hotel_member(property_id)
+  and (public.has_hotel_role(property_id,array['owner','manager']) or exists (
+    select 1 from public.hotel_members hm join public.property_role_permissions rp on rp.property_id=hm.property_id and rp.role=hm.role
+    where hm.property_id=hotel_intelligence_records.property_id and hm.user_id=(select auth.uid()) and hm.is_active
+      and rp.module_key=hotel_intelligence_records.suite_key and rp.can_update))
+);
+create policy "role permissions delete intelligence records"
+on public.hotel_intelligence_records for delete to authenticated
+using (
+  public.has_hotel_role(property_id,array['owner','manager']) or exists (
+    select 1 from public.hotel_members hm join public.property_role_permissions rp on rp.property_id=hm.property_id and rp.role=hm.role
+    where hm.property_id=hotel_intelligence_records.property_id and hm.user_id=(select auth.uid()) and hm.is_active
+      and rp.module_key=hotel_intelligence_records.suite_key and rp.can_delete)
+);
