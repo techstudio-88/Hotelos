@@ -350,3 +350,23 @@
 .role-manage-link{font-size:9px;color:#bfa06d;text-decoration:none;border:1px solid #bfa06d55;border-radius:7px;padding:6px 7px;white-space:nowrap}
 .role-manage-link:hover{background:#bfa06d18}
 @media(max-width:760px){.workspace-role-control{gap:4px}.role-manage-link{font-size:8px;padding:5px}}
+
+
+/* HotelOS navigation, scroll and mobile taskbar polish */
+html,body{min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto}
+.app-shell{min-height:100dvh}
+.sidebar nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px;scrollbar-width:thin}
+.main{min-height:100dvh;min-width:0}
+.content{min-height:calc(100dvh - 70px);padding-bottom:30px;overflow:visible}
+.mobile-taskbar{display:none}
+@media(max-width:760px){
+ .content{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ .mobile-taskbar{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));min-height:62px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px;background:#17272d;border:1px solid #ffffff18;border-radius:17px;box-shadow:0 12px 36px #0b182b45}
+ .mobile-taskbar button,.mobile-taskbar a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:11px;background:transparent;color:#c9d0cb;text-decoration:none;font-size:8px;font-weight:700}
+ .mobile-taskbar button.active,.mobile-taskbar a:active{background:#ffffff13;color:#e4c995}
+ .mobile-taskbar svg{flex:0 0 auto}
+ .sidebar{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .sidebar nav{padding-bottom:20px}
+}
+.secondary-btn.full{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;border:1px solid #e3ddd3;border-radius:10px;background:#fffefa;color:#53605d;font-size:11px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.mobile-taskbar *{transition:none!important}}
