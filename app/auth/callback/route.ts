@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     if (!error) {
       const {data:{user}}=await supabase.auth.getUser();
       const {data:membership}=await supabase.from("hotel_members").select("property_id").eq("user_id",user?.id??"").eq("is_active",true).limit(1).maybeSingle();
-      return NextResponse.redirect(new URL(membership?.property_id?"/":"/setup", url.origin));
+      return NextResponse.redirect(new URL(membership?.property_id?"/dashboard":"/setup", url.origin));
     }
   }
   return NextResponse.redirect(new URL("/login?error=oauth_callback", url.origin));
