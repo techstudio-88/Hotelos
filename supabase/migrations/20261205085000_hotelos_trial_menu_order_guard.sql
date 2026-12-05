@@ -4,7 +4,6 @@
 create or replace function public.enforce_hotel_subscription_for_menu_order()
 returns trigger
 language plpgsql
-security definer
 set search_path = public
 as $$
 begin
