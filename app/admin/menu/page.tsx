@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {AnimatePresence,motion} from "framer-motion";
-import {ArrowLeft,ArrowUpRight,BookOpen,Check,ChefHat,ChevronRight,Clock3,Copy,Eye,EyeOff,ImagePlus,LayoutGrid,Plus,RefreshCw,Save,ShieldCheck,ShoppingBag,Trash2,Users,UtensilsCrossed,X,Upload,Pencil,ImagePlus} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,BookOpen,Check,ChefHat,ChevronRight,Clock3,Copy,Eye,EyeOff,ImagePlus,LayoutGrid,Plus,RefreshCw,Save,ShieldCheck,ShoppingBag,Trash2,Users,UtensilsCrossed,X,Upload,Pencil} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 type Row=Record<string,any>;
 const roles=["manager","front_desk","housekeeping","finance","maintenance","restaurant","kitchen","concierge","hr","security","staff"];
