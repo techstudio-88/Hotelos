@@ -75,7 +75,7 @@ export async function POST(request: Request) {
           notification_id: notice.id, subscription_id: sub.id, endpoint_hash: endpointHash, status: "sent", http_status: 201,
         });
       } catch (error) {
-        const statusCode = typeof error === "object" && error && "statusCode" in error ? Number(error.statusCode) : null;
+        const statusCode = typeof error === "object" && error && "statusCode" in error && typeof error.statusCode === "number" ? error.statusCode : null;
         const message = error instanceof Error ? error.message.slice(0, 1000) : "Push delivery failed.";
         errors.push(message);
         await admin.from("hotel_notification_deliveries").insert({
