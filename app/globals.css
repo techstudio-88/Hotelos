@@ -780,3 +780,5 @@ html,body,button,input,select,textarea{font-weight:500}
 .booking-row-actions{position:relative;display:flex;justify-content:center}.booking-action-menu{position:absolute;z-index:30;right:0;top:32px;display:grid;min-width:155px;padding:5px;border:1px solid #e7e0d6;border-radius:10px;background:#fff;box-shadow:0 12px 28px #172a271a}.booking-action-menu button{padding:9px 10px;border:0;border-radius:6px;background:transparent;text-align:left;color:#53645e;font-size:9px;font-weight:700}.booking-action-menu button:hover{background:#f5f2ec}
 
 .nav-more-note{padding:10px 13px;color:#8b9690;font-size:9px;line-height:1.6}.settings-advanced-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.notification-bell{position:relative}.notification-bell>span{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;padding:0 4px;display:grid;place-items:center;border-radius:999px;background:#a76d54;color:#fff;font-size:8px;font-weight:900;border:2px solid #f6f4ef}
