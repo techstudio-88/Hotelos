@@ -39,7 +39,7 @@ export default function NotificationsPage(){
       <section className="intel-record-panel">
         <div className="intel-record-head"><div><span className="admin-kicker">NOTIFICATION HISTORY</span><h2>Recent activity</h2><p>Newest first · up to 100 records</p></div><div style={{display:"flex",gap:8}}><button className="intel-refresh" onClick={load}><RefreshCw size={14}/> Refresh</button><button className="intel-refresh" onClick={markAll} disabled={!unread}><CheckCheck size={14}/> Mark all read</button></div></div>
         {error&&<div className="admin-alert">{error}</div>}
-        {loading?<div className="intel-empty">Loading your notification history…</div>:items.length? <div className="intel-record-list">{items.map(n=><article className="intel-record" key={n.id} style={{opacity:n.read_at?.65:1}}>
+        {loading?<div className="intel-empty">Loading your notification history…</div>:items.length? <div className="intel-record-list">{items.map(n=><article className="intel-record" key={n.id} style={{opacity:n.read_at ? 0.65 : 1}}>
           <div className="intel-record-top"><span className="intel-record-priority">{n.event_type.replaceAll("."," · ")}</span><span className={"intel-record-status "+(n.read_at?"status-completed":"status-open")}>{n.read_at?"read":"unread"}</span></div>
           <h3>{n.title}</h3><p>{n.body}</p>
           <div className="intel-record-meta"><span>{new Date(n.created_at).toLocaleString("en-IN")}</span><span>Delivery queue: {n.status}</span></div>
