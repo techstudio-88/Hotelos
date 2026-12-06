@@ -2,7 +2,7 @@
 
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {Activity,AlertTriangle,ArrowLeft,ArrowRight,BarChart3,BedDouble,CalendarDays,CheckCircle2,Clock3,Mic,RefreshCw,Sparkles,Users,Utensils,Volume2} from "lucide-react";
+import {Activity,AlertTriangle,ArrowLeft,ArrowRight,BarChart3,BedDouble,CalendarDays,CheckCircle2,Clock3,Mic,RefreshCw,Sparkles,Users,Utensils,Volume2,Monitor} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 
 type Room={id:string;room_number:string;floor:string|null;status:string};
@@ -19,7 +19,7 @@ export default function OperationsAssistantPage(){
  const [loading,setLoading]=useState(true),[refreshing,setRefreshing]=useState(false),[error,setError]=useState("");
  const [propertyName,setPropertyName]=useState("HotelOS"),[role,setRole]=useState("staff");
  const [rooms,setRooms]=useState<Room[]>([]),[reservations,setReservations]=useState<Reservation[]>([]),[tasks,setTasks]=useState<Task[]>([]),[maintenance,setMaintenance]=useState<Maintenance[]>([]),[orders,setOrders]=useState<Order[]>([]),[requests,setRequests]=useState<GuestRequest[]>([]),[audit,setAudit]=useState<Audit[]>([]);
- const [question,setQuestion]=useState(""),[answer,setAnswer]=useState("Your live operational briefing will appear here."),[listening,setListening]=useState(false);
+ const [question,setQuestion]=useState(""),[answer,setAnswer]=useState("Your live operational briefing will appear here."),[listening,setListening]=useState(false),[tvMode,setTvMode]=useState(false);
  async function load(){
   const sb=getSupabaseBrowserClient();if(!sb){setError("HotelOS database client is not configured.");setLoading(false);return}
   const {data:{user}}=await sb.auth.getUser();if(!user){window.location.href="/login";return}
@@ -58,7 +58,7 @@ export default function OperationsAssistantPage(){
   const occupancy=rooms.length?Math.round(occupied/rooms.length*100):0;
   const hkLoad=openTasks.length+arrivals.length;
   const staffHint=rooms.length===0?"Add room inventory to calculate staffing needs.":hkLoad>Math.max(3,Math.ceil(rooms.length*.25))?"Consider assigning an additional housekeeping shift today; open tasks and arrivals are above the current rule-of-thumb threshold.":"Current housekeeping load is within the simple occupancy-based planning threshold.";
-  return {arrivals,departures,occupied,openTasks,openMaintenance,activeOrders,activeRequests,urgent,conflicts,unusual,occupancy,staffHint,recentAudit:recent.length};
+  return {arrivals,departures,occupied,openTasks,openMaintenance,activeOrders,activeRequests,urgent,conflicts,unusual,occupancy,staffHint,recentAudit:recent.length,recentActivity:audit.slice(0,10)};
  },[rooms,reservations,tasks,maintenance,orders,requests,audit]);
  function makeAnswer(q:string){
   const text=q.toLowerCase();
@@ -77,9 +77,9 @@ export default function OperationsAssistantPage(){
  function ask(q=question){const prompt=q.trim();if(!prompt)return;setAnswer(makeAnswer(prompt));setQuestion(prompt)}
  function speak(){const w=window as typeof window&{SpeechRecognition?:new()=>any;webkitSpeechRecognition?:new()=>any};const C=w.SpeechRecognition??w.webkitSpeechRecognition;if(!C){setAnswer("Voice input is not supported by this browser. Use the question box instead.");return}const rec=new C();rec.lang="en-IN";rec.interimResults=false;rec.onresult=(e:any)=>{const q=String(e.results?.[0]?.[0]?.transcript??"");setQuestion(q);ask(q)};rec.onerror=()=>setAnswer("Microphone permission was denied or voice input stopped.");rec.onend=()=>setListening(false);setListening(true);rec.start()}
  async function refresh(){setRefreshing(true);await load();setRefreshing(false)}
- if(loading)return <main className="assistant-shell"><div className="assistant-loading"><div className="admin-loader"/>Loading live hotel data…</div></main>;
+ if(loading)return <main className={"assistant-shell"+(tvMode?" tv-mode":"")}><div className="assistant-loading"><div className="admin-loader"/>Loading live hotel data…</div></main>;
  return <main className="assistant-shell">
-  <header className="assistant-top"><Link href="/dashboard"><ArrowLeft size={15}/> Workspace</Link><span>HOTELos COPILOT</span><button onClick={refresh} disabled={refreshing}><RefreshCw size={14}/>{refreshing?"Refreshing…":"Refresh live data"}</button></header>
+  <header className="assistant-top"><Link href="/dashboard"><ArrowLeft size={15}/> Workspace</Link><span>HOTELos COPILOT</span><button onClick={()=>{setTvMode(v=>!v);if(!tvMode)void document.documentElement.requestFullscreen?.();else if(document.fullscreenElement)void document.exitFullscreen?.()}}><Monitor size={14}/>{tvMode?"Exit TV mode":"TV mode"}</button><button onClick={refresh} disabled={refreshing}><RefreshCw size={14}/>{refreshing?"Refreshing…":"Refresh live data"}</button></header>
   <section className="assistant-hero"><div><span><Sparkles size={14}/> OPERATIONS INTELLIGENCE</span><h1>Your hotel,<br/><em>in clear focus.</em></h1><p>{propertyName} · Live database signals and explainable operational rules</p></div><div className="assistant-hero-orb"><Activity size={38}/></div></section>
   {error&&<div className="assistant-warning"><AlertTriangle size={15}/>{error}</div>}
   <section className="assistant-metrics">
@@ -97,6 +97,7 @@ export default function OperationsAssistantPage(){
    <article className="assistant-card"><div className="assistant-card-head"><div><small>ACTIVITY MONITOR</small><h2>Unusual activity</h2></div><AlertTriangle/></div>{metrics.unusual.length?<ul>{metrics.unusual.map(x=><li key={x.actor}>{x.actor}… · {x.count} audit events in one hour</li>)}</ul>:<p>No actor crossed the current high-volume threshold in the last hour. This is a rule-based signal, not a fraud determination.</p>}</article>
    <article className="assistant-card"><div className="assistant-card-head"><div><small>WORK PRIORITIZATION</small><h2>Next tasks to review</h2></div><Clock3/></div>{metrics.urgent.length?<ul>{metrics.urgent.slice(0,5).map(x=><li key={x.id}><b>{x.priority}</b> · {x.kind}: {x.label}</li>)}</ul>:<p>No open tasks or guest requests in the current data sample.</p>}</article>
    <article className="assistant-card"><div className="assistant-card-head"><div><small>STAFFING PLANNER</small><h2>Suggested coverage</h2></div><Users/></div><p>{metrics.staffHint}</p><small className="assistant-disclaimer">Planning heuristic only. It does not change staff shifts automatically.</small></article>
+   <article className="assistant-card assistant-timeline"><div className="assistant-card-head"><div><small>UNIVERSAL ACTIVITY FEED</small><h2>Operational timeline</h2></div><Activity/></div>{metrics.recentActivity.length?<ol>{metrics.recentActivity.map((x,i)=><li key={i}><span className="assistant-timeline-dot"/><div><b>{String(x.action??"Activity").replaceAll("_"," ")}</b><small>{x.entity_type??"Hotel record"} · {new Date(x.created_at).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div></li>)}</ol>:<p>No activity events have been recorded yet.</p>}</article>
   </section>
   <footer className="assistant-disclaimer">This version uses live Supabase data and transparent rules. Generative AI summaries, predictive models and autonomous actions are not enabled until an AI provider and verified operational policies are configured.</footer>
  </main>;
