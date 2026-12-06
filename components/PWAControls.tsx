@@ -47,8 +47,11 @@ export default function PWAControls() {
   }
 
   async function saveSubscription(subscription: PushSubscription) {
+    const sb = (await import("@/lib/supabase/client")).getSupabaseBrowserClient();
+    const { data: { session } } = await sb?.auth.getSession() ?? { data: { session: null } };
+    if (!session?.access_token) throw new Error("Sign in to HotelOS before subscribing this device.");
     const response = await fetch("/api/push/subscribe", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(subscription.toJSON()),
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token }, body: JSON.stringify(subscription.toJSON()),
     });
     if (!response.ok) {
       const result = await response.json().catch(() => ({}));
