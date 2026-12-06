@@ -782,3 +782,5 @@ html,body,button,input,select,textarea{font-weight:500}
 .nav-more-note{padding:10px 13px;color:#8b9690;font-size:9px;line-height:1.6}.settings-advanced-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
 .notification-bell{position:relative}.notification-bell>span{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;padding:0 4px;display:grid;place-items:center;border-radius:999px;background:#a76d54;color:#fff;font-size:8px;font-weight:900;border:2px solid #f6f4ef}
+
+.payment-settings-upi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:14px}.payment-settings-upi label{display:grid;gap:6px;color:#718079;font-size:9px;font-weight:900}.payment-settings-upi input{width:100%;padding:11px 12px;border:1px solid #e6dfd5;border-radius:9px;background:#faf9f6;color:#314540;font-size:11px;outline:none}.payment-settings-upi input:focus{border-color:#b99a6c}@media(max-width:560px){.payment-settings-upi{grid-template-columns:1fr}}
