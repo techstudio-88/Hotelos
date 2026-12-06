@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "HotelOS — Hotel Management",
+  "short_name": "HotelOS",
+  "description": "Your connected hotel operations workspace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf7",
+  "theme_color": "#7A2E1E",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
