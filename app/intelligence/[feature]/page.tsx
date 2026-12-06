@@ -47,7 +47,7 @@ export default function FeaturePage() {
     setCanUpdate(isAdmin||!!permission?.can_update);
     setCanDelete(isAdmin||!!permission?.can_delete);
     if(!isAdmin&&!permission?.can_view){setError("Your role does not have view access to this intelligence suite. Ask your property owner to grant access.");setRows([]);setBusy(false);return;}
-    if(!mod?.enabled){setError("This intelligence suite is disabled by your property administrator.");setRows([]);setBusy(false);return;}
+    if(mod?.enabled===false){setError("This intelligence suite is disabled by your property administrator.");setRows([]);setBusy(false);return;}
     const {data,error}=await sb.from("hotel_intelligence_records").select("*").eq("property_id",m.property_id).eq("feature_key",feature.slug).order("created_at",{ascending:false}).limit(250);
     if(error)setError(error.message);else setRows(data??[]);setBusy(false);
   },[feature,suite,router]);
