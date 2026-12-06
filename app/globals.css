@@ -619,3 +619,76 @@ td{border-top-color:#F4E2D9;color:#795B52}
 
 
 .intel-calculated-signal{display:grid;gap:6px;padding:14px 16px;border:1px solid #e8b99f;background:linear-gradient(135deg,#fff1e8,#ffe2d3);border-radius:14px;color:#54291f}.intel-calculated-signal .admin-kicker{color:#a44e36}.intel-calculated-signal b{font-size:15px}.intel-calculated-signal p{font-size:12px;color:#87594c;margin:0;line-height:1.5}.intel-calculated-signal.compact{margin-top:10px;padding:10px 12px}.intel-calculated-signal.compact b{font-size:12px}
+
+
+/* HotelOS experience refresh — Peach Sorbet + Restro-style interaction */
+:root{--navy:#7A2E1E;--navy2:#C24D33;--ink:#2A1715;--muted:#987b70;--paper:#FFF4EF;--white:#FFFAF7;--line:#F0D9CD;--gold:#FFA98A;--teal:#C24D33;--blue:#7A2E1E;--rose:#FF7A59}
+.sidebar{background:linear-gradient(160deg,#32120f 0%,#4b1a13 58%,#682719 100%);border-right-color:#ffffff12}
+.nav-item.active{background:linear-gradient(110deg,#C24D33,#FF7A59);color:#fff4ef;box-shadow:0 8px 22px #c24d3340}
+.concierge{background:linear-gradient(135deg,#4b1a13,#32120f);border-color:#8b4434}
+.btn.gold{background:linear-gradient(115deg,#FF7A59,#FFA98A);border-color:#e86a4c;color:#32120f;box-shadow:0 7px 18px #c24d3330}
+.hero-banner{background:radial-gradient(ellipse at 85% 20%,#ff7a5940,transparent 40%),linear-gradient(110deg,#32120f,#571e16 60%,#7A2E1E)}
+.hero-stat{border-color:#ffa98a35}
+.tm-hero{background:radial-gradient(ellipse at 78% 45%,#c24d3345,transparent 38%),linear-gradient(125deg,#32120f 0%,#571e16 58%,#7A2E1E 100%)}
+.tm-hero h1 em,.tm-section-heading h2 em,.tm-showcase h2 em,.tm-demo-band h2 em{color:#FFA98A}
+.tm-primary-btn,.tm-light-btn{background:linear-gradient(115deg,#FF7A59,#FFD6C2);color:#32120f;box-shadow:0 12px 28px #c24d3330}
+.tm-feature-card{background:linear-gradient(145deg,#fffaf7,#fff0e9);border-color:#f0d2c5}
+.tm-feature-card:before{background:linear-gradient(90deg,#C24D33,#FFA98A,transparent)}
+.tm-feature-card:hover{border-color:#FF7A59;box-shadow:0 20px 44px #7a2e1e20}
+.tm-feature-card-link{display:block;flex:0 0 270px;width:270px;color:inherit;text-decoration:none;scroll-snap-align:start}
+.tm-feature-card-link:focus-visible{outline:3px solid #C24D33;outline-offset:4px;border-radius:18px}
+.tm-intelligence-action{display:flex;justify-content:center;margin:25px auto 0}
+.tm-intelligence-action a{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid #e9c9bb;border-radius:999px;background:#fffaf7;color:#7A2E1E;text-decoration:none;font-size:11px;font-weight:800;box-shadow:0 8px 22px #7a2e1e0d;transition:transform .2s,box-shadow .2s}
+.tm-intelligence-action a:hover{transform:translateY(-2px);box-shadow:0 12px 25px #7a2e1e18}
+.tm-feature-rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.tm-feature-rail::-webkit-scrollbar{display:none}
+.tm-feature-track{animation-duration:36s}
+.tm-feature-rail-2 .tm-feature-track{animation-duration:41s}
+.intel-feature-grid.intel-feature-swipe{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 18px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-inline:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.intel-feature-grid.intel-feature-swipe .intel-feature-card{flex:0 0 min(290px,82vw);width:min(290px,82vw);scroll-snap-align:start}
+@media(max-width:760px){
+ .tm-feature-card-link{flex-basis:250px;width:250px}
+ .tm-feature-track{animation-duration:32s}
+ .tm-feature-rail-2 .tm-feature-track{animation-duration:36s}
+ .intel-feature-grid.intel-feature-swipe{margin-right:-12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tm-feature-track{animation:none!important}
+ .tm-feature-rail{overflow-x:auto}
+ .tm-feature-grid,.intel-feature-grid.intel-feature-swipe{scroll-behavior:auto}
+}
+
+
+/* Shared visual language across operations, administration and guest ordering */
+.ops-shell{background:#FFF4EF;color:#2A1715}
+.ops-top,.admin-top{background:#FFFAF7;border-color:#F0D9CD}
+.ops-wordmark span,.admin-brand>span{color:#C24D33}
+.ops-hero,.admin-hero{background:radial-gradient(ellipse at 88% 18%,#FF7A5933,transparent 38%),linear-gradient(125deg,#32120f,#571e16 62%,#7A2E1E);color:#FFF4EF}
+.ops-hero p,.admin-hero p{color:#F2CFC1}
+.ops-tabs button.active,.admin-tab.active,.admin-tabs button.active{background:#7A2E1E!important;color:#FFF4EF!important;border-color:#7A2E1E!important}
+.ops-save-button,.admin-primary,.admin-btn.primary{background:linear-gradient(110deg,#C24D33,#FF7A59)!important;color:#FFF4EF!important;border-color:#C24D33!important;box-shadow:0 8px 18px #C24D3328}
+.ops-panel,.admin-panel,.admin-card{background:#FFFAF7;border-color:#F0D9CD}
+.ops-panel h2,.ops-panel h3,.admin-panel h2,.admin-panel h3{color:#2A1715}
+.ops-status.success,.admin-status.success{background:#fbe5dc;color:#8a3a29}
+.platform-shell{background:#FFF4EF;color:#2A1715}
+.platform-sidebar{background:linear-gradient(160deg,#32120f,#571e16 65%,#7A2E1E)}
+.platform-nav a.active,.platform-nav button.active{background:linear-gradient(110deg,#C24D33,#FF7A59);color:#FFF4EF}
+.platform-topbar{background:#FFFAF7;border-color:#F0D9CD}
+.platform-panel,.platform-card{background:#FFFAF7;border-color:#F0D9CD}
+.platform-primary,.platform-button.primary{background:linear-gradient(110deg,#C24D33,#FF7A59);color:#FFF4EF;border-color:#C24D33}
+.guest-menu-shell{background:#240e0b;color:#fff4ef}
+.guest-menu-header{background:#2b100c;border-color:#6d3023}
+.guest-menu-brand span{background:#FF7A59;color:#32120f}
+.guest-menu-card{background:#421a12;border-color:#9a4934}
+.guest-menu-card-image{background:radial-gradient(circle at 50% 65%,#C24D33,#32120f 72%)}
+.guest-menu-image-placeholder{color:#FFA98A;background:radial-gradient(circle,#7A2E1E,#240e0b 72%)}
+.guest-menu-rail{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.guest-menu-rail::-webkit-scrollbar{display:none}
+.guest-menu-track{animation-duration:26s}
+.guest-menu-rail-reverse .guest-menu-track{animation-duration:30s}
+@media(max-width:760px){
+ .guest-menu-rail{scroll-snap-type:x proximity}
+ .guest-menu-card{scroll-snap-align:start}
+ .ops-shell,.admin-shell,.platform-shell{overflow-x:hidden}
+ .ops-content,.admin-content,.platform-content{padding-left:12px;padding-right:12px}
+}
