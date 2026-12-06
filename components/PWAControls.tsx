@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { BellRing, Download, Smartphone } from "lucide-react";
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
@@ -91,6 +92,7 @@ export default function PWAControls() {
         <button type="button" onClick={enableNotifications} disabled={subscribed}><BellRing size={15}/>{subscribed ? "Device subscribed" : permission === "granted" ? "Finish notification setup" : "Enable notifications"}</button>
       </div>
       {message && <p role="status">{message}</p>}
+      <Link href="/notifications" className="pwa-notifications-link">Open notification centre</Link>
       <small className="pwa-platform-note">iPhone: open this site in Safari, tap Share, then Add to Home Screen. After installing, open HotelOS and enable notifications.</small>
     </aside>
   );
