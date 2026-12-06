@@ -47,8 +47,9 @@ export default function PropertyBackupPage(){
  async function createBackup(){
   setWorking(true);setError("");setNotice("");setProgress("Reading property settings and operational records…");
   try{
+   const sb=getSupabaseBrowserClient();if(!sb)throw new Error("Database client unavailable");
    const tables:Record<string,any[]>={};
-   for(const table of directTables){setProgress("Backing up "+table.replaceAll("_"," ")+"…");tables[table]=await fetchAll(table,table!=="properties");if(table==="properties"){const sb=getSupabaseBrowserClient();const {data,error}=await sb.from("properties").select("*").eq("id",propertyId).single();if(error)throw new Error("properties: "+error.message);tables[table]=[data];}}
+   for(const table of directTables){setProgress("Backing up "+table.replaceAll("_"," ")+"…");tables[table]=await fetchAll(table,table!=="properties");if(table==="properties"){const {data,error}=await sb.from("properties").select("*").eq("id",propertyId).single();if(error)throw new Error("properties: "+error.message);tables[table]=[data];}}
    const ids=(table:string)=>tables[table].map(x=>x.id).filter(Boolean);
    tables.folio_items=await fetchChildren("folio_items","folio_id",ids("folios"));
    tables.purchase_order_items=await fetchChildren("purchase_order_items","purchase_order_id",ids("purchase_orders"));
