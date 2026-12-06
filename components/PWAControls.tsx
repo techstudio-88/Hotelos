@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BellRing, Download, Smartphone } from "lucide-react";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -47,8 +48,9 @@ export default function PWAControls() {
   }
 
   async function saveSubscription(subscription: PushSubscription) {
-    const sb = (await import("@/lib/supabase/client")).getSupabaseBrowserClient();
-    const { data: { session } } = await sb?.auth.getSession() ?? { data: { session: null } };
+    const sb = getSupabaseBrowserClient();
+    if (!sb) throw new Error("HotelOS authentication is not configured.");
+    const { data: { session } } = await sb.auth.getSession();
     if (!session?.access_token) throw new Error("Sign in to HotelOS before subscribing this device.");
     const response = await fetch("/api/push/subscribe", {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token }, body: JSON.stringify(subscription.toJSON()),
