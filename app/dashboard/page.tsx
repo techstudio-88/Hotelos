@@ -75,12 +75,12 @@ async function addBooking(e:FormEvent){e.preventDefault();const sb=getSupabaseBr
 async function updateStayStatus(id:string,status:string){
  const booking=bookings.find(b=>b.id===id);if(!booking)return;
  const sb=getSupabaseBrowserClient();if(!sb){notify("Database connection unavailable.");return}
- const {error}=await sb.from("reservations").update({status}).eq("id",id);
+ const {error}=await sb.from("reservations").update({status}).eq("id",id).eq("property_id",propertyId);
  if(error){notify(error.message);return}
  const targetRoom=rooms.find(r=>r.number===booking.room);
  if(targetRoom){
-  const nextRoomStatus=status==="checked_in"?"occupied":status==="checked_out"?"cleaning":"reserved";
-  const {error:roomError}=await sb.from("rooms").update({status:nextRoomStatus}).eq("id",targetRoom.id);
+  const hasOtherBooking=bookings.some(x=>x.id!==id&&x.room===booking.room&&x.status!=="cancelled"&&x.status!=="checked_out"&&x.status!=="no_show"&&x.checkIn<booking.checkOut&&x.checkOut>booking.checkIn);const nextRoomStatus=status==="checked_in"?"occupied":status==="checked_out"?"cleaning":status==="cancelled"||status==="no_show"?(hasOtherBooking?"reserved":"available"):"reserved";
+  const {error:roomError}=await sb.from("rooms").update({status:nextRoomStatus}).eq("id",targetRoom.id).eq("property_id",propertyId);
   if(roomError)notify("Reservation updated, but room status needs review: "+roomError.message);
   setRooms(p=>p.map(r=>r.id===targetRoom.id?{...r,status:nextRoomStatus,guest:status==="checked_in"?booking.guest:"—"}:r));
  }
