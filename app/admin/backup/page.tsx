@@ -6,7 +6,7 @@ import {ArrowLeft,CheckCircle2,CloudDownload,FileUp,LockKeyhole,RefreshCw,Shield
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 
 const directTables=[
- "properties","property_settings","property_modules","property_role_permissions","room_types","rooms","guests","reservations","folios","payments","staff_profiles","housekeeping_tasks","inventory_items","rate_plans","vendors","purchase_orders","service_catalog","service_orders","maintenance_requests","guest_requests","room_blocks","staff_shifts","lost_and_found","menu_categories","menu_items","menu_modifier_groups","menu_orders","hotel_intelligence_records","hotel_notifications"
+ "properties","property_settings","property_modules","property_role_permissions","hotel_tables","room_types","rooms","guests","reservations","folios","payments","staff_profiles","housekeeping_tasks","inventory_items","rate_plans","vendors","purchase_orders","service_catalog","service_orders","maintenance_requests","guest_requests","room_blocks","staff_shifts","lost_and_found","menu_categories","menu_items","menu_modifier_groups","menu_orders","hotel_intelligence_records","hotel_notifications"
 ];
 type Backup={format:string;version:number;created_at:string;property_id:string;property_name:string;tables:Record<string,any[]>};
 export default function PropertyBackupPage(){
