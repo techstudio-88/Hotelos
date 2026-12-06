@@ -16,6 +16,7 @@ export default function KitchenOrdersPage(){
   const sb=getSupabaseBrowserClient();if(!sb)throw new Error("Database client is not configured.");
   let pid=id;
   if(!pid){const {data:{user}}=await sb.auth.getUser();if(!user){window.location.href="/login";return}const {data:member,error:memberError}=await sb.from("hotel_members").select("property_id,role").eq("user_id",user.id).eq("is_active",true).limit(1).maybeSingle();if(memberError||!member?.property_id)throw new Error(memberError?.message??"No active hotel membership.");if(!["owner","manager","restaurant","kitchen","front_desk"].includes(member.role))throw new Error("Your role does not have access to restaurant orders.");pid=member.property_id;setRole(member.role);}
+  if(!pid)throw new Error("No active property workspace was found.");
   const [{data:p},{data:o,error:oError},{data:r},{data:t}]=await Promise.all([
    sb.from("properties").select("name").eq("id",pid).maybeSingle(),
    sb.from("menu_orders").select("id,order_code,guest_name,status,source,notes,subtotal,tax_total,total,created_at,room_id,table_id").eq("property_id",pid).order("created_at",{ascending:false}).limit(150),
