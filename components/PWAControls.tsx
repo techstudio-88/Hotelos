@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BellRing, Download, Smartphone, X } from "lucide-react";
+import { BellRing, Download, Smartphone } from "lucide-react";
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -10,6 +10,7 @@ export default function PWAControls() {
   const [installed, setInstalled] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission>("default");
   const [message, setMessage] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
@@ -37,6 +38,24 @@ export default function PWAControls() {
     setInstallEvent(null);
   }
 
+  function decodeVapidKey(value: string): Uint8Array {
+    const padding = "=".repeat((4 - value.length % 4) % 4);
+    const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const raw = window.atob(base64);
+    return Uint8Array.from(raw, (char) => char.charCodeAt(0));
+  }
+
+  async function saveSubscription(subscription: PushSubscription) {
+    const response = await fetch("/api/push/subscribe", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(subscription.toJSON()),
+    });
+    if (!response.ok) {
+      const result = await response.json().catch(() => ({}));
+      throw new Error(result.error || "Device subscription could not be saved.");
+    }
+    setSubscribed(true);
+  }
+
   async function enableNotifications() {
     if (!("Notification" in window)) {
       setMessage("This browser does not support web notifications.");
@@ -44,7 +63,20 @@ export default function PWAControls() {
     }
     const result = await Notification.requestPermission();
     setPermission(result);
-    setMessage(result === "granted" ? "Notifications are enabled on this device. Push delivery will activate when your account is subscribed." : result === "denied" ? "Notifications are blocked in browser settings." : "Notification permission was not granted.");
+    if (result !== "granted") {
+      setMessage(result === "denied" ? "Notifications are blocked in browser settings." : "Notification permission was not granted.");
+      return;
+    }
+    try {
+      const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+      if (!publicKey) throw new Error("Push public key is not configured.");
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: decodeVapidKey(publicKey) as BufferSource });
+      await saveSubscription(subscription);
+      setMessage("This device is subscribed. Property alerts can now be delivered when the push sender is active.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not subscribe this device.");
+    }
   }
 
   return (
@@ -56,7 +88,7 @@ export default function PWAControls() {
       <div className="pwa-controls-actions">
         {installEvent && !installed && <button type="button" onClick={install}><Download size={15}/> Install app</button>}
         {installed && <span className="pwa-state">App installed</span>}
-        <button type="button" onClick={enableNotifications} disabled={permission === "granted"}><BellRing size={15}/>{permission === "granted" ? "Notifications allowed" : "Enable notifications"}</button>
+        <button type="button" onClick={enableNotifications} disabled={subscribed}><BellRing size={15}/>{subscribed ? "Device subscribed" : permission === "granted" ? "Finish notification setup" : "Enable notifications"}</button>
       </div>
       {message && <p role="status">{message}</p>}
       <small className="pwa-platform-note">iPhone: open this site in Safari, tap Share, then Add to Home Screen. After installing, open HotelOS and enable notifications.</small>
