@@ -1,8 +1,8 @@
 "use client";
 
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import {ArrowLeft,CheckCircle2,CloudDownload,FileUp,LockKeyhole,RefreshCw,ShieldAlert,ShieldCheck} from "lucide-react";
+import {ArrowLeft,CheckCircle2,CloudDownload,FileUp,LockKeyhole,RefreshCw,ShieldAlert} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 
 const directTables=[
@@ -21,7 +21,7 @@ export default function PropertyBackupPage(){
  const [fileName,setFileName]=useState("");
  const [confirmText,setConfirmText]=useState("");
  const [progress,setProgress]=useState("");
- useState(()=>{
+ useEffect(()=>{
   const sb=getSupabaseBrowserClient();
   if(!sb){setError("Database client is not configured.");setLoading(false);return}
   sb.auth.getUser().then(async({data:{user}})=>{
@@ -33,7 +33,7 @@ export default function PropertyBackupPage(){
    if(propertyError){setError(propertyError.message);setLoading(false);return}
    setPropertyId(property.id);setPropertyName(property.name);setLoading(false);
   }).catch(e=>{setError(e.message??"Unable to verify owner access.");setLoading(false)});
- });
+ },[]);
  async function fetchAll(table:string,propertyScoped=true){
   const sb=getSupabaseBrowserClient();if(!sb)throw new Error("Database client unavailable");
   const rows:any[]=[];let start=0;
