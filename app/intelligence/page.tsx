@@ -21,7 +21,10 @@ export default function IntelligenceIndex(){
   if(moduleError||permissionError){setError((moduleError??permissionError)?.message??"Unable to load your permissions.");setLoaded(true);return}
   const isAdmin=["owner","manager"].includes(m.role);
   const visible=new Set((permissions??[]).map(x=>x.module_key));
-  setEnabled((mods??[]).filter(x=>x.enabled&&(isAdmin||visible.has(x.module_key))).map(x=>x.module_key));setLoaded(true);
+  const configured=new Map((mods??[]).map(x=>[x.module_key,x.enabled]));
+  // A missing module row means "use the HotelOS default", not "hide every feature".
+  const enabledByDefault=HOTEL_SUITES.filter(s=>configured.get(s.key)!==false).map(s=>s.key);
+  setEnabled(enabledByDefault.filter(key=>isAdmin||visible.has(key)));setLoaded(true);
  },[router]);
  useEffect(()=>{load()},[load]);
  const suites=useMemo(()=>HOTEL_SUITES.filter(s=>enabled.includes(s.key)).map(s=>({...s,features:s.features.filter(f=>(f.name+" "+f.description).toLowerCase().includes(q.toLowerCase())),Icon:icons[HOTEL_SUITES.findIndex(x=>x.key===s.key)]})).filter(s=>s.features.length),[q,enabled]);
