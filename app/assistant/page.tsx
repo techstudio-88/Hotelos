@@ -17,7 +17,7 @@ const openStatus=(s:string)=>!["completed","cancelled","resolved","delivered","c
 function todayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 export default function OperationsAssistantPage(){
  const [loading,setLoading]=useState(true),[refreshing,setRefreshing]=useState(false),[error,setError]=useState("");
- const [propertyId,setPropertyId]=useState(""),[propertyName,setPropertyName]=useState("HotelOS"),[role,setRole]=useState("staff");
+ const [propertyName,setPropertyName]=useState("HotelOS"),[role,setRole]=useState("staff");
  const [rooms,setRooms]=useState<Room[]>([]),[reservations,setReservations]=useState<Reservation[]>([]),[tasks,setTasks]=useState<Task[]>([]),[maintenance,setMaintenance]=useState<Maintenance[]>([]),[orders,setOrders]=useState<Order[]>([]),[requests,setRequests]=useState<GuestRequest[]>([]),[audit,setAudit]=useState<Audit[]>([]);
  const [question,setQuestion]=useState(""),[answer,setAnswer]=useState("Your live operational briefing will appear here."),[listening,setListening]=useState(false);
  async function load(){
@@ -25,7 +25,7 @@ export default function OperationsAssistantPage(){
   const {data:{user}}=await sb.auth.getUser();if(!user){window.location.href="/login";return}
   const {data:member,error:memberError}=await sb.from("hotel_members").select("property_id,role").eq("user_id",user.id).eq("is_active",true).limit(1).maybeSingle();
   if(memberError||!member?.property_id){setError(memberError?.message??"No active hotel workspace was found.");setLoading(false);return}
-  setPropertyId(member.property_id);setRole(member.role);
+  setRole(member.role);
   const [{data:property},{data:r,error:rError},{data:b,error:bError},{data:t,error:tError},{data:m,error:mError},{data:o,error:oError},{data:g,error:gError},{data:a,error:aError}]=await Promise.all([
    sb.from("properties").select("name").eq("id",member.property_id).maybeSingle(),
    sb.from("rooms").select("id,room_number,floor,status").eq("property_id",member.property_id),
