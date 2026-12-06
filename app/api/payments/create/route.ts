@@ -32,7 +32,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ mode: "gateway", order: payload.data, upiIntent: payload.data.upi_intent ?? payload.data.payment_url ?? null });
     }
 
-    const upiId = process.env.NEXT_PUBLIC_UPI_ID ?? "8859985492@axl";
+    const upiId = process.env.NEXT_PUBLIC_UPI_ID;
+    if (!upiId) return NextResponse.json({ error: "Property UPI ID is not configured. Add the merchant UPI ID before collecting payments." }, { status: 503 });
     const payee = process.env.NEXT_PUBLIC_UPI_PAYEE_NAME ?? "HotelOS";
     const note = "HotelOS payment " + payment.id;
     const upiIntent = "upi://pay?pa=" + encodeURIComponent(upiId) + "&pn=" + encodeURIComponent(payee) + "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent(note) + "&tr=" + encodeURIComponent(payment.id);
