@@ -747,3 +747,5 @@ html,body,button,input,select,textarea{font-weight:500}
 @keyframes hotelGlowDrift{from{transform:translate3d(-8px,-5px,0) scale(.96)}to{transform:translate3d(18px,15px,0) scale(1.08)}}
 @media(max-width:760px){.tm-flow-progress{margin-top:19px}.tm-flow-five>div{grid-template-columns:36px 27px minmax(0,1fr);padding:9px}.tm-flow-icon{width:34px;height:34px}.tm-flow-five>div>b{font-size:10px}.tm-flow-five>div>small{font-size:8px}.tm-widget-icon-wrap{width:32px;height:32px}.tm-widget-card>b{padding-right:34px}}
 @media(prefers-reduced-motion:reduce){.tm-widget-icon-wrap::after,.tm-feature-icon::after,.tm-logo-mark::after,.tm-tag-icon::after,.tm-flow-icon::after,.tm-widget-suite,.tm-hero-glow{animation:none!important}.tm-widget-card:hover .tm-widget-icon-wrap{animation:none!important}}
+
+.pwa-notifications-link{display:inline-flex;margin-top:10px;color:#8b452f;font-size:10px;font-weight:800;text-decoration:none}.pwa-notifications-link:hover{text-decoration:underline}
