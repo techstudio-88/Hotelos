@@ -657,3 +657,38 @@ td{border-top-color:#F4E2D9;color:#795B52}
  .tm-feature-rail{overflow-x:auto}
  .tm-feature-grid,.intel-feature-grid.intel-feature-swipe{scroll-behavior:auto}
 }
+
+
+/* Shared visual language across operations, administration and guest ordering */
+.ops-shell{background:#FFF4EF;color:#2A1715}
+.ops-top,.admin-top{background:#FFFAF7;border-color:#F0D9CD}
+.ops-wordmark span,.admin-brand>span{color:#C24D33}
+.ops-hero,.admin-hero{background:radial-gradient(ellipse at 88% 18%,#FF7A5933,transparent 38%),linear-gradient(125deg,#32120f,#571e16 62%,#7A2E1E);color:#FFF4EF}
+.ops-hero p,.admin-hero p{color:#F2CFC1}
+.ops-tabs button.active,.admin-tab.active,.admin-tabs button.active{background:#7A2E1E!important;color:#FFF4EF!important;border-color:#7A2E1E!important}
+.ops-save-button,.admin-primary,.admin-btn.primary{background:linear-gradient(110deg,#C24D33,#FF7A59)!important;color:#FFF4EF!important;border-color:#C24D33!important;box-shadow:0 8px 18px #C24D3328}
+.ops-panel,.admin-panel,.admin-card{background:#FFFAF7;border-color:#F0D9CD}
+.ops-panel h2,.ops-panel h3,.admin-panel h2,.admin-panel h3{color:#2A1715}
+.ops-status.success,.admin-status.success{background:#fbe5dc;color:#8a3a29}
+.platform-shell{background:#FFF4EF;color:#2A1715}
+.platform-sidebar{background:linear-gradient(160deg,#32120f,#571e16 65%,#7A2E1E)}
+.platform-nav a.active,.platform-nav button.active{background:linear-gradient(110deg,#C24D33,#FF7A59);color:#FFF4EF}
+.platform-topbar{background:#FFFAF7;border-color:#F0D9CD}
+.platform-panel,.platform-card{background:#FFFAF7;border-color:#F0D9CD}
+.platform-primary,.platform-button.primary{background:linear-gradient(110deg,#C24D33,#FF7A59);color:#FFF4EF;border-color:#C24D33}
+.guest-menu-shell{background:#240e0b;color:#fff4ef}
+.guest-menu-header{background:#2b100c;border-color:#6d3023}
+.guest-menu-brand span{background:#FF7A59;color:#32120f}
+.guest-menu-card{background:#421a12;border-color:#9a4934}
+.guest-menu-card-image{background:radial-gradient(circle at 50% 65%,#C24D33,#32120f 72%)}
+.guest-menu-image-placeholder{color:#FFA98A;background:radial-gradient(circle,#7A2E1E,#240e0b 72%)}
+.guest-menu-rail{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.guest-menu-rail::-webkit-scrollbar{display:none}
+.guest-menu-track{animation-duration:26s}
+.guest-menu-rail-reverse .guest-menu-track{animation-duration:30s}
+@media(max-width:760px){
+ .guest-menu-rail{scroll-snap-type:x proximity}
+ .guest-menu-card{scroll-snap-align:start}
+ .ops-shell,.admin-shell,.platform-shell{overflow-x:hidden}
+ .ops-content,.admin-content,.platform-content{padding-left:12px;padding-right:12px}
+}
