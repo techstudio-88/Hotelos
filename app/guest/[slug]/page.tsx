@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState,useRef,createElement} from "react";
 import Script from "next/script";
 import {useParams} from "next/navigation";
 import {AnimatePresence,motion} from "framer-motion";
-import {ArrowRight,Check,Clock3,Flame,Leaf,Minus,Plus,ShoppingBag,Star,UtensilsCrossed,X,Info,ShieldCheck} from "lucide-react";
+import {ArrowRight,Check,Clock3,Flame,Leaf,Minus,Plus,ShoppingBag,Star,UtensilsCrossed,X,Info,ShieldCheck,Mic} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 type Option={id:string;name:string;price_delta:number};
 type Group={id:string;name:string;is_required:boolean;min_select:number;max_select:number;options:Option[]};
@@ -11,6 +11,18 @@ type Item={id:string;name:string;description:string;price:number;compare_at_pric
 type Category={id:string;name:string;description:string;cover_image_url:string|null;items:Item[]};
 type Menu={property:{name:string;city:string|null;slug:string;currency:string};categories:Category[]};
 type BagLine={item:Item;quantity:number;optionIds:string[]};
+type SpeechRecognitionResultLike = ArrayLike<{ transcript: string }>;
+type SpeechRecognitionEventLike = { results: ArrayLike<SpeechRecognitionResultLike> };
+type SpeechRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+};
+type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 const money=(n:number)=>"₹"+Number(n||0).toLocaleString("en-IN");
 const mediaKeys=["photo","3d","angle","top","side"] as const;
 export default function GuestMenuPage(){
@@ -18,7 +30,7 @@ export default function GuestMenuPage(){
  const [menu,setMenu]=useState<Menu|null>(null);const [loading,setLoading]=useState(true);const [error,setError]=useState("");
  const [selected,setSelected]=useState<Item|null>(null);const [view,setView]=useState<(typeof mediaKeys)[number]>("photo");
  const [choices,setChoices]=useState<Record<string,string[]>>({});const [quantity,setQuantity]=useState(1);const [bag,setBag]=useState<BagLine[]>([]);
- const [bagOpen,setBagOpen]=useState(false);const [checkout,setCheckout]=useState(false);const [room,setRoom]=useState("");const [bookingCode,setBookingCode]=useState("");const [guestName,setGuestName]=useState("");const [notes,setNotes]=useState("");const [sending,setSending]=useState(false);const railDrag=useRef<{x:number;scroll:number}|null>(null);const dragMoved=useRef(false);const [dragging,setDragging]=useState(false);const [confirmation,setConfirmation]=useState<{code:string;total:number}|null>(null);
+ const [bagOpen,setBagOpen]=useState(false);const [checkout,setCheckout]=useState(false);const [room,setRoom]=useState("");const [bookingCode,setBookingCode]=useState("");const [guestName,setGuestName]=useState("");const [notes,setNotes]=useState("");const [sending,setSending]=useState(false);const [voiceListening,setVoiceListening]=useState(false);const [voiceMessage,setVoiceMessage]=useState("");const railDrag=useRef<{x:number;scroll:number}|null>(null);const dragMoved=useRef(false);const [dragging,setDragging]=useState(false);const [confirmation,setConfirmation]=useState<{code:string;total:number}|null>(null);
  useEffect(()=>{let live=true;async function load(){const sb=getSupabaseBrowserClient();if(!sb){setError("Menu service is temporarily unavailable.");setLoading(false);return}const {data,error}=await sb.rpc("get_public_hotel_menu",{p_slug:slug});if(!live)return;if(error||!data){setError("This hotel's menu is not published yet.");setLoading(false);return}setMenu(data as Menu);setLoading(false)}load();return()=>{live=false}},[slug]);
  const categories=useMemo(()=>menu?.categories??[],[menu]);
  const subtotal=bag.reduce((sum,line)=>sum+(line.item.price+line.item.modifier_groups.flatMap(g=>g.options).filter(o=>line.optionIds.includes(o.id)).reduce((a,o)=>a+Number(o.price_delta||0),0))*line.quantity,0);
@@ -28,6 +40,35 @@ export default function GuestMenuPage(){
  function openItem(item:Item){setSelected(item);setView("photo");setQuantity(1);setChoices({});}
  function toggleOption(group:Group,optionId:string){setChoices(prev=>{const current=prev[group.id]??[];const exists=current.includes(optionId);if(group.max_select===1)return {...prev,[group.id]:exists?[]:[optionId]};return {...prev,[group.id]:exists?current.filter(x=>x!==optionId):current.length<group.max_select?[...current,optionId]:current}})}
  function addToBag(){if(!selected)return;const missing=selected.modifier_groups.find(g=>g.is_required&&(choices[g.id]??[]).length<Math.max(1,g.min_select));if(missing){setError("Please choose "+missing.name+".");return}setBag(prev=>[...prev,{item:selected,quantity,optionIds:Object.values(choices).flat()}]);setSelected(null);setError("");setBagOpen(true)}
+ function addQuickItem(query:string){
+  const item=categories.flatMap(c=>c.items).find(x=>x.name.toLowerCase().includes(query.toLowerCase()));
+  if(!item){setError(query+" is not currently listed on this hotel's menu.");return}
+  const required=item.modifier_groups?.some(g=>g.is_required&&g.min_select>0);
+  if(required){setSelected(item);setChoices({});setVoiceMessage("Choose the required options for "+item.name+".");return}
+  setBag(prev=>[...prev,{item,quantity:1,optionIds:[]}]);setBagOpen(true);setError("");setVoiceMessage(item.name+" added to your bag. Review it before placing the order.");
+ }
+ function startVoiceOrder(){
+  const speechWindow=window as typeof window & {SpeechRecognition?:SpeechRecognitionConstructor;webkitSpeechRecognition?:SpeechRecognitionConstructor};
+  const Speech=speechWindow.SpeechRecognition??speechWindow.webkitSpeechRecognition;
+  if(!Speech){setVoiceMessage("Voice input is not supported in this browser. You can still use the menu buttons.");return}
+  const recognition=new Speech();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onresult=(event)=>{
+   const transcript=event.results[0]?.[0]?.transcript?.toLowerCase().trim()??"";
+   const items=categories.flatMap(c=>c.items);
+   const item=items.find(x=>transcript.includes(x.name.toLowerCase()));
+   if(!item){setVoiceMessage(transcript?"I heard: “"+transcript+"”. I couldn't match that to an available menu item. Please try its menu name.":"I couldn't hear an order. Please try again.");return}
+   const words:Record<string,number>={one:1,two:2,three:3,four:4,five:5};
+   const numeral=transcript.match(/\b([1-9])\b/);
+   const word=Object.entries(words).find(([name])=>new RegExp("\\b"+name+"\\b").test(transcript));
+   const qty=Math.min(10,Math.max(1,Number(numeral?.[1]??word?.[1]??1)));
+   const required=item.modifier_groups?.some(g=>g.is_required&&g.min_select>0);
+   if(required){setSelected(item);setChoices({});setQuantity(qty);setVoiceMessage(qty+" × "+item.name+" selected. Choose the required options to continue.");return}
+   setBag(prev=>[...prev,{item,quantity:qty,optionIds:[]}]);setBagOpen(true);setError("");setVoiceMessage(qty+" × "+item.name+" added to your bag. Review the order and confirm your room details before sending it to the kitchen.");
+  };
+  recognition.onerror=(event)=>setVoiceMessage(event.error==="not-allowed"?"Microphone permission is blocked. Allow microphone access in your browser settings.":"Voice input stopped. Please try again.");
+  recognition.onend=()=>setVoiceListening(false);
+  try{setVoiceListening(true);setVoiceMessage("Listening… say an item exactly as it appears on the menu.");recognition.start()}catch{setVoiceListening(false);setVoiceMessage("Voice input could not start. Please try again.");}
+ }
  function changeBag(index:number,delta:number){setBag(prev=>prev.map((line,i)=>i===index?{...line,quantity:Math.max(0,line.quantity+delta)}:line).filter(line=>line.quantity>0))}
  async function placeOrder(e:React.FormEvent){e.preventDefault();const sb=getSupabaseBrowserClient();if(!sb)return;setSending(true);setError("");const items=bag.map(line=>({item_id:line.item.id,quantity:line.quantity,options:line.optionIds.map(option_id=>({option_id}))}));const {data,error:rpcError}=await sb.rpc("create_guest_menu_order",{p_slug:slug,p_room_number:room,p_confirmation_code:bookingCode,p_guest_name:guestName,p_items:items,p_notes:notes});setSending(false);if(rpcError){setError(rpcError.message);return}setConfirmation({code:data.order_code,total:Number(data.total)});setBag([]);setCheckout(false);setBagOpen(false)}
  function itemImage(item:Item){return item.media?.photo||item.media?.photo_url||""}
@@ -38,6 +79,12 @@ export default function GuestMenuPage(){
   <Script src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js" strategy="afterInteractive"/>
   <header className="guest-menu-header"><a href="/" className="guest-menu-brand"><span>H</span><b>hotelOS</b></a><div className="guest-menu-hotel"><small>WELCOME TO</small><strong>{menu?.property.name??"Hotel menu"}</strong><span>YOUR STAY, THOUGHTFULLY HOSTED</span></div><button className="guest-menu-bag" onClick={()=>setBagOpen(true)}><ShoppingBag size={17}/> <span>Bag</span><i>{bag.reduce((n,l)=>n+l.quantity,0)}</i></button></header>
   <section className="guest-menu-intro"><div><span className="guest-menu-kicker"><span/> IN-ROOM DINING · ALL DAY MENU</span><h1>Something<br/><em>delicious awaits.</em></h1><p>Thoughtfully prepared, beautifully served. Explore the menu and make your stay a little more special.</p></div><div className="guest-menu-intro-note"><UtensilsCrossed size={19}/><span>Freshly prepared</span><b>Delivered to your room</b></div></section>
+  <section className="guest-voice-panel" aria-label="Voice ordering">
+   <div><small>HANDS-FREE MENU</small><b>Order by voice</b><p>Tap the microphone and say an item name, for example “Order Paneer Tikka”. We'll add it to your bag for review.</p></div>
+   <button type="button" onClick={startVoiceOrder} disabled={voiceListening}><Mic size={16}/>{voiceListening?"Listening…":"Speak your order"}</button>
+   {voiceMessage&&<p className="guest-voice-status" role="status">{voiceMessage}</p>}
+   <div className="guest-voice-quick"><span>Quick add</span>{categories.flatMap(c=>c.items).some(x=>x.name.toLowerCase().includes("water"))&&<button type="button" onClick={()=>addQuickItem("water")}>Water</button>}{categories.flatMap(c=>c.items).some(x=>x.name.toLowerCase().includes("juice"))&&<button type="button" onClick={()=>addQuickItem("juice")}>Juice</button>}</div>
+  </section>
   {error&&<div className="guest-menu-error"><Info size={15}/>{error}<button onClick={()=>setError("")}><X size={14}/></button></div>}
   {categories.length===0?<section className="guest-menu-empty"><UtensilsCrossed size={32}/><h2>Our menu is being prepared.</h2><p>Please check back shortly or contact the front desk for assistance.</p></section>:<section className="guest-menu-categories">
    <div className="guest-menu-section-title"><div><small>THE KITCHEN COLLECTION</small><h2>Explore the menu</h2></div><span>{categories.length} collections</span></div>
