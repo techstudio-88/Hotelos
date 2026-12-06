@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BellRing, Download, Smartphone } from "lucide-react";
+import { BellRing, Download, Smartphone, X } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
@@ -13,6 +13,7 @@ export default function PWAControls() {
   const [permission, setPermission] = useState<NotificationPermission>("default");
   const [message, setMessage] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
