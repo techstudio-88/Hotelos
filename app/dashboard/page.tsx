@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useMemo,useState,type FormEvent,type ReactNode} from "react";
 import {AnimatePresence,motion} from "framer-motion";
-import {ArrowRight,ArrowUpRight,Activity,BarChart3,BedDouble,Bell,CalendarCheck,CalendarDays,CheckCircle2,ChevronDown,ClipboardList,Clock3,Copy,CreditCard,DoorOpen,Download,Filter,House,KeyRound,LayoutDashboard,LogOut,Menu,MoreHorizontal,Plus,QrCode,RefreshCw,Search,Settings,ShieldCheck,Sparkles,Users,Wallet,Wrench,X,UserRound,Building2,ShoppingBag,UtensilsCrossed,Mic} from "lucide-react";
+import {ArrowRight,ArrowUpRight,Activity,BarChart3,BedDouble,Bell,CalendarCheck,CalendarDays,CheckCircle2,ChevronDown,ClipboardList,Clock3,Copy,CreditCard,DoorOpen,Download,FileText,Filter,House,KeyRound,LayoutDashboard,LogOut,Menu,MoreHorizontal,Plus,QrCode,RefreshCw,Search,Settings,ShieldCheck,Sparkles,Users,Wallet,Wrench,X,UserRound,Building2,ShoppingBag,UtensilsCrossed,Mic} from "lucide-react";
 import {QRCodeSVG} from "qrcode.react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
-import {QRCodeSVG} from "qrcode.react";
+
 import Link from "next/link";
 
 type Room={id:string;number:string;type:string;floor:string;status:string;guest:string;rate:number};
