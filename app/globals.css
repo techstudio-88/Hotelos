@@ -837,3 +837,9 @@ html,body,button,input,select,textarea{font-weight:500}
  .intel-feature-jumps{gap:6px}
  .intel-feature-jumps a{font-size:9px;padding:7px 9px}
 }
+
+/* Dismiss control for the optional PWA setup card */
+.pwa-controls{padding-top:42px}
+.pwa-controls-close{position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #ead8c8;border-radius:50%;background:#fff;color:#805347;z-index:2}
+.pwa-controls-close:hover{background:#f8e5dc;color:#6f2c1d}
+.pwa-controls-close:focus-visible{outline:3px solid #a65b4244;outline-offset:2px}
