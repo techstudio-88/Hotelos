@@ -32,7 +32,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ mode: "gateway", order: payload.data, upiIntent: payload.data.upi_intent ?? payload.data.payment_url ?? null });
     }
 
-    const upiId = process.env.NEXT_PUBLIC_UPI_ID ?? "8859985492@axl";
+    const { data: configuredUpi, error: upiError } = await supabase.rpc("get_property_upi_id", { p_property_id: payment.property_id });
+    if (upiError) return NextResponse.json({ error: "Property merchant UPI settings could not be loaded." }, { status: 503 });
+    const upiId = typeof configuredUpi === "string" ? configuredUpi : "";
+    if (!upiId) return NextResponse.json({ error: "The owner must configure the hotel merchant UPI ID before collecting payments." }, { status: 503 });
     const payee = process.env.NEXT_PUBLIC_UPI_PAYEE_NAME ?? "HotelOS";
     const note = "HotelOS payment " + payment.id;
     const upiIntent = "upi://pay?pa=" + encodeURIComponent(upiId) + "&pn=" + encodeURIComponent(payee) + "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent(note) + "&tr=" + encodeURIComponent(payment.id);
