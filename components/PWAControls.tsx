@@ -33,7 +33,7 @@ export default function PWAControls() {
     };
   }, []);
 
-  function dismissPanel() {\n    setDismissed(true);\n    try { window.localStorage.setItem("hotelos-pwa-controls-dismissed", "1"); } catch {}\n  }\n\n  async function install() {
+  function dismissPanel() {\n    setDismissed(true);\n    try { window.sessionStorage.setItem("hotelos-pwa-controls-dismissed", "1"); } catch {}\n  }\n\n  async function install() {
     if (!installEvent) return;
     await installEvent.prompt();
     const choice = await installEvent.userChoice;
