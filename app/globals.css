@@ -843,3 +843,65 @@ html,body,button,input,select,textarea{font-weight:500}
 .pwa-controls-close{position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #ead8c8;border-radius:50%;background:#fff;color:#805347;z-index:2}
 .pwa-controls-close:hover{background:#f8e5dc;color:#6f2c1d}
 .pwa-controls-close:focus-visible{outline:3px solid #a65b4244;outline-offset:2px}
+
+
+/* Clear, task-first suite workspaces */
+.suite-plain-hint{margin-top:12px!important;padding:10px 13px;border-left:3px solid #c18a67;background:#fff7f2;border-radius:0 9px 9px 0;color:#76594e!important;font-size:12px!important}
+.intel-analysis-head>div>p{margin:5px 0 0;color:#947e73;font-size:11px}
+.suite-tools{margin-top:30px}
+.suite-tools-heading h2{margin:6px 0;color:#321c17;font-size:clamp(22px,3vw,30px)}
+.suite-tools-heading p{margin:0;color:#917b71;font-size:12px;line-height:1.6}
+.suite-tools>.intel-search{margin:17px 0 20px}
+.suite-tool-group{margin:18px 0 25px;padding:17px;border:1px solid #f0ded5;border-radius:16px;background:#fffdfa}
+.suite-tool-group>header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.suite-group-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#fae9e1;color:#a64d36}
+.suite-tool-group>header h3{margin:0;color:#3a241d;font-size:15px}
+.suite-tool-group>header small{display:block;margin-top:3px;color:#9b8378;font-size:10px}
+.suite-tool-list{display:grid;gap:7px}
+.suite-tool-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #f1e7e1;border-radius:11px;background:#fff;text-decoration:none;transition:border-color .18s,transform .18s}
+.suite-tool-row:hover{border-color:#dca58f;transform:translateY(-1px)}
+.suite-tool-number{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#fbf0ea;color:#a45a43;font-size:10px;font-weight:900}
+.suite-tool-copy{min-width:0;display:grid;gap:4px;flex:1}
+.suite-tool-copy b{color:#39251f;font-size:12px}
+.suite-tool-copy small{color:#8e7a70;font-size:10px;line-height:1.5}
+.suite-tool-open{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#a94f36;font-size:10px;font-weight:800}
+@media(max-width:650px){.suite-tool-group{padding:12px}.suite-tool-row{align-items:flex-start;gap:9px;padding:10px}.suite-tool-copy small{font-size:10px}.suite-tool-open{font-size:9px;padding-top:7px}}
+
+/* Dedicated HotelOS chat */
+.hotel-chat-shell{min-height:100vh;padding:0 clamp(14px,4vw,48px) 32px;background:#fbf5f0;color:#35221d;font-family:Manrope,Inter,Arial,sans-serif}
+.hotel-chat-shell>header{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #efdfd5}
+.hotel-chat-shell>header>a{display:flex;align-items:center;gap:7px;color:#805f53;text-decoration:none;font-size:11px;font-weight:800}
+.hotel-chat-shell>header>span{display:grid;grid-template-columns:38px auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;margin-right:auto;margin-left:14px}
+.hotel-chat-shell>header>span>i{grid-row:1/3;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f5ded3;color:#a74d35}
+.hotel-chat-shell>header>span>b{font-size:13px}.hotel-chat-shell>header>span>small{font-size:9px;color:#927d72}
+.hotel-chat-intro{max-width:850px;margin:34px auto 20px}
+.hotel-chat-intro h1{margin:9px 0;font-size:clamp(32px,6vw,48px);letter-spacing:-1.7px}
+.hotel-chat-intro h1 em{font-family:Georgia,serif;color:#a86b52;font-weight:500}
+.hotel-chat-intro p{color:#8d796f;font-size:12px;line-height:1.7}
+.hotel-chat-panel{max-width:850px;margin:0 auto;border:1px solid #edddd3;border-radius:18px;background:#fffdfa;box-shadow:0 16px 50px #6b32120c;overflow:hidden}
+.hotel-chat-status{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;border-bottom:1px solid #f1e8e2}
+.hotel-chat-status>span{display:flex;align-items:center;gap:8px;color:#58745c;font-size:10px;font-weight:800}
+.hotel-chat-status>span i{width:7px;height:7px;border-radius:50%;background:#64a176}
+.hotel-chat-status small{color:#9b8a81;font-size:9px}
+.hotel-chat-messages{min-height:300px;max-height:52vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+.hotel-chat-message{display:flex;align-items:flex-start;gap:9px;max-width:90%}
+.hotel-chat-message.user{align-self:flex-end;flex-direction:row-reverse}
+.hotel-chat-avatar{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#f6e6de;color:#a84f37}
+.hotel-chat-message.user .hotel-chat-avatar{background:#334b45;color:white}
+.hotel-chat-message>div{padding:11px 13px;border:1px solid #efe4dc;border-radius:4px 13px 13px 13px;background:#fff}
+.hotel-chat-message.user>div{border-color:#334b45;border-radius:13px 4px 13px 13px;background:#334b45;color:white}
+.hotel-chat-message p{margin:0;font-size:12px;line-height:1.7;white-space:pre-wrap}
+.hotel-chat-message>div>button{display:flex;align-items:center;gap:5px;margin-top:8px;padding:4px 0;border:0;background:transparent;color:#a45c46;font-size:9px;font-weight:800}
+.hotel-chat-message.user>div>button{color:#f7dcd0}
+.hotel-chat-typing{display:flex;align-items:center;gap:8px;color:#a07e6e;font-size:10px}
+.hotel-chat-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 17px 14px}
+.hotel-chat-suggestions button{padding:8px 10px;border:1px solid #ead9ce;border-radius:999px;background:#fff8f4;color:#875e50;font-size:9px;font-weight:700}
+.hotel-chat-compose{display:flex;align-items:center;gap:9px;padding:13px 15px;border-top:1px solid #f0e5de;background:#fff}
+.hotel-chat-compose input{min-width:0;flex:1;padding:12px 13px;border:1px solid #ebded6;border-radius:11px;background:#fffdfa;color:#382720;font:inherit;font-size:12px}
+.hotel-chat-compose>button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:11px;background:#f5e4dc;color:#9e4b35}
+.hotel-chat-compose>button[type=submit]{background:#7a2e1e;color:#fff}
+.hotel-chat-compose>button:disabled{opacity:.45}
+.hotel-chat-compose>button.listening{background:#7a2e1e;color:#fff;animation:hotel-chat-pulse 1s infinite}
+@keyframes hotel-chat-pulse{50%{box-shadow:0 0 0 7px #7a2e1e20}}
+.hotel-chat-shell>footer{max-width:850px;margin:14px auto;color:#a28e83;font-size:9px;line-height:1.6}
+@media(max-width:600px){.hotel-chat-shell>header{height:60px}.hotel-chat-shell>header>span{margin-left:0}.hotel-chat-shell>header>a{font-size:10px}.hotel-chat-intro{margin-top:25px}.hotel-chat-messages{min-height:280px;max-height:48vh;padding:13px}.hotel-chat-message{max-width:96%}.hotel-chat-suggestions{padding:0 12px 12px}.hotel-chat-compose{padding:10px}.hotel-chat-compose>button{width:38px;height:38px}}
