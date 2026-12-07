@@ -16,6 +16,7 @@ export default function PWAControls() {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    try { setDismissed(window.sessionStorage.getItem("hotelos-pwa-controls-dismissed") === "1"); } catch {}
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => setMessage("App background support could not be registered on this browser."));
     }
@@ -33,7 +34,12 @@ export default function PWAControls() {
     };
   }, []);
 
-  function dismissPanel() {\n    setDismissed(true);\n    try { window.sessionStorage.setItem("hotelos-pwa-controls-dismissed", "1"); } catch {}\n  }\n\n  async function install() {
+  function dismissPanel() {
+    setDismissed(true);
+    try { window.sessionStorage.setItem("hotelos-pwa-controls-dismissed", "1"); } catch {}
+  }
+
+  async function install() {
     if (!installEvent) return;
     await installEvent.prompt();
     const choice = await installEvent.userChoice;
@@ -86,8 +92,13 @@ export default function PWAControls() {
     }
   }
 
+  if (dismissed) return null;
+
   return (
     <aside className="pwa-controls" aria-label="HotelOS app and notification setup">
+      <button type="button" className="pwa-controls-close" onClick={dismissPanel} aria-label="Dismiss app and notification setup" title="Dismiss">
+        <X size={17} />
+      </button>
       <div className="pwa-controls-copy">
         <span className="pwa-controls-icon"><Smartphone size={18}/></span>
         <span><b>Use HotelOS like an app</b><small>Install it on your Home Screen and manage alerts here.</small></span>
