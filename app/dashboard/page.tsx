@@ -64,7 +64,7 @@ function go(s:string){setActive(s);setMobile(false);setSearch("");setFilter("all
   if(!match){notify("I heard: "+command+"; but couldn't match a HotelOS page.");return}
   const page=match[1];
   if(page==="Operations"){window.location.href="/operations?role="+encodeURIComponent(role);return}
-  if(page==="Intelligence"){window.location.href="/suites";return}
+  if(page==="Suites"){window.location.href="/suites";return}
   if(canAccess(page))go(page);else notify("Your current role does not have access to "+page+".");
  };
  recognition.onerror=()=>notify("Voice navigation stopped. Check microphone permission and try again.");
