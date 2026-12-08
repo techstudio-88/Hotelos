@@ -48,7 +48,8 @@ export default function FloorMapPage(){
  const canAssignWaiters=["owner","manager","restaurant","kitchen","front_desk"].includes(myRole);
  const canUpdateOwnPresence=["owner","manager","restaurant","staff"].includes(myRole);
  const latestEvent=(orderId:string)=>events.find(e=>e.order_id===orderId);
- const waiterName=(id:string|null)=>id?(waiters.find(w=>w.user_id===id)?.display_name||"Assigned waiter"):"Unassigned";\n const waiterPresence=(id:string|null)=>id?presence.find(p=>p.user_id===id):undefined;
+ const waiterName=(id:string|null)=>id?(waiters.find(w=>w.user_id===id)?.display_name||"Assigned waiter"):"Unassigned";
+ const waiterPresence=(id:string|null)=>id?presence.find(p=>p.user_id===id):undefined;
  const orderRoom=(order:TrackOrder)=>rooms.find(r=>r.id===order.room_id);
  async function updatePresence(){const sb=getSupabaseBrowserClient();if(!sb||!propertyId||!myUserId)return;setTrackingBusy(true);setTrackingMessage("");const {error:e}=await sb.from("waiter_floor_presence").upsert({property_id:propertyId,user_id:myUserId,current_floor:floor==="all"?(floors[0]??"Ground Floor"):floor,current_area:myArea,activity:myActivity,eta_minutes:Number(myEta),updated_at:new Date().toISOString()},{onConflict:"property_id,user_id"});setTrackingBusy(false);if(e){setTrackingMessage(e.message);return}setTrackingMessage("Your floor location was updated.");await load(propertyId);}
  async function assignWaiter(orderId:string,waiterId:string){const sb=getSupabaseBrowserClient();if(!sb)return;const {error:e}=await sb.from("menu_orders").update({assigned_waiter_id:waiterId||null,service_updated_at:new Date().toISOString()}).eq("id",orderId).eq("property_id",propertyId);if(e){setTrackingMessage(e.message);return}await load(propertyId);}
