@@ -44,7 +44,9 @@ export default function FloorMapPage(){
  const days=Array.from({length:14},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
  function reservationsFor(room:Room,day:Date){const key=dayKey(day);return reservations.filter(r=>r.room_id===room.id&&liveStatus(r.status)&&r.check_in<=key&&r.check_out>key)}
 
- const canTrack=["owner","manager","restaurant","kitchen","front_desk","staff"].includes(myRole);\n const canAssignWaiters=["owner","manager","restaurant","kitchen","front_desk"].includes(myRole);\n const canUpdateOwnPresence=["owner","manager","restaurant","staff"].includes(myRole);
+ const canTrack=["owner","manager","restaurant","kitchen","front_desk","staff"].includes(myRole);
+ const canAssignWaiters=["owner","manager","restaurant","kitchen","front_desk"].includes(myRole);
+ const canUpdateOwnPresence=["owner","manager","restaurant","staff"].includes(myRole);
  const latestEvent=(orderId:string)=>events.find(e=>e.order_id===orderId);
  const waiterName=(id:string|null)=>id?(waiters.find(w=>w.user_id===id)?.display_name||"Assigned waiter"):"Unassigned";
  const orderRoom=(order:TrackOrder)=>rooms.find(r=>r.id===order.room_id);
