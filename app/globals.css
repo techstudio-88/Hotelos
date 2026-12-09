@@ -968,3 +968,16 @@ table tbody td{padding:9px 10px;border-bottom:1px solid #e8edef;color:#596469;fo
 .qlo-inline-empty{padding:15px 6px;text-align:center;color:#929da1;font-size:10px}
 @media(max-width:900px){.sidebar{width:210px;top:36px;transform:translateX(-100%);transition:transform .22s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{padding:0 10px}.content{padding:14px 10px 80px}.metric-grid,.qlo-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid,.qlo-dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.heading{align-items:flex-start;flex-direction:column;gap:8px}.heading h1{font-size:23px}.metric{min-height:82px;padding:9px}.metric>strong{font-size:21px}.panel{padding:11px}.top-actions .user-copy{display:none}.qlo-data-row{grid-template-columns:1fr .7fr .7fr}.qlo-data-row>*:last-child{display:none}}
+
+
+.qlo-dashboard-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;margin:0 0 10px;background:#fff;border:1px solid #d8dfe2;border-radius:3px}
+.qlo-dashboard-toolbar>span{display:flex;flex-direction:column;gap:3px}.qlo-dashboard-toolbar b{font-size:10px;color:#555}.qlo-dashboard-toolbar small{font-size:9px;color:#929da1}
+.qlo-panel-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:9px;margin-top:5px;border-top:1px solid #edf0f1}
+.qlo-revenue-total{display:flex;flex-direction:column;gap:4px;padding:10px 0 13px}.qlo-revenue-total>b{font:400 27px "Ubuntu Condensed",sans-serif;color:#363a41}.qlo-revenue-total>small{font-size:9px;color:#929da1}
+.qlo-booking-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.qlo-booking-breakdown>div{display:flex;flex-direction:column;gap:4px;padding:8px;background:#f6f8f9;border:1px solid #e7ecee;border-radius:2px}
+.qlo-booking-breakdown span{font-size:8px;color:#899499}.qlo-booking-breakdown b{font:400 18px "Ubuntu Condensed",sans-serif;color:#363a41}
+.qlo-activity-stat{display:flex;align-items:baseline;gap:8px;padding:6px 0 10px}.qlo-activity-stat>b{font:400 24px "Ubuntu Condensed",sans-serif;color:#363a41}.qlo-activity-stat>span{font-size:9px;color:#899499}
+.qlo-task-line{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #edf0f1}.qlo-task-line>i{width:6px;height:6px;border-radius:50%;background:#d2a63c}.qlo-task-line>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.qlo-task-line>span>b{font-size:9px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qlo-task-line>span>small{font-size:8px;color:#929da1}
+.qlo-panel>.link-action{margin-top:8px}
+@media(max-width:600px){.qlo-dashboard-toolbar{align-items:flex-start}.qlo-panel-footer{flex-wrap:wrap}.qlo-booking-breakdown{grid-template-columns:1fr 1fr 1fr}.qlo-kpi{min-height:72px}.qlo-kpi-label{font-size:8px}.qlo-kpi-value{font-size:21px}}
