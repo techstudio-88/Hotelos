@@ -39,6 +39,16 @@ Therefore this branch adapts product concepts and workflows. It does not copy th
 
 The current main branch already contains substantial Next.js/Supabase work: property-scoped operations, trial and role enforcement, guest menu/order workflows, payment and UPI review flows, reservation RPCs, night audit, private iCal feed, owner backup/restore, and waiter floor-dispatch tracking. These must be audited and mapped to the target product before any removal. Do not drop live tables, auth users, payment records, storage objects, or deployed domains as part of a frontend rewrite.
 
+## Baseline infrastructure audit (2026-12-09)
+
+- The selected Supabase project is ACTIVE_HEALTHY in ap-southeast-1.
+- The database already has a broad hotel operations schema (properties, members, room types, rooms, guests, reservations, folios, payments, housekeeping, inventory, rate plans, notifications, menu/order workflows and waiter floor presence).
+- All inspected public tables have RLS enabled. Two tables currently have no policies: `hotel_notification_deliveries` and `hotel_platform_admins`. Their intended access paths must be confirmed before adding policies; do not open them broadly.
+- Security advisors report five SECURITY DEFINER functions callable by anon: `create_guest_menu_order`, `create_table_menu_order`, `get_guest_wifi_details`, `get_order_tracking`, and `get_public_hotel_menu`. Some may intentionally serve public guest flows, but each must be reviewed for input validation, data minimization and explicit EXECUTE grants.
+- Security advisors also report 13 SECURITY DEFINER functions callable by authenticated users, plus leaked-password protection disabled. Review each function's authorization checks and enable breached-password protection in Auth settings.
+- Performance advisors report 20 foreign keys without covering indexes, three RLS init-plan warnings, and multiple permissive policies. Unused-index findings should not be acted on until workload is representative.
+- No production schema, auth, data, or secret changes were made during this audit.
+
 ## Safe migration sequence
 
 - Keep `main` unchanged as the current production/source baseline.
@@ -57,7 +67,7 @@ Vercel Hobby and Supabase Free can support development and a small proof of conc
 ## Current infrastructure discovered
 
 - GitHub application repository: `techstudio-88/Hotelos`, default branch `main`.
-- Vercel project found under the `Hotel os` account link: `hotelos` (Next.js; Node 22.x).
+- Vercel project linked to this GitHub repository under the `Hotel os` account: `hotelos` (Next.js; Node 22.x; Hobby plan).
 - Supabase project: `Hotelos` (`xurmihnlrfrbmmqhlzqh`, ACTIVE_HEALTHY, ap-southeast-1).
 - Do not expose or commit environment-variable values, API keys or service-role secrets.
 
