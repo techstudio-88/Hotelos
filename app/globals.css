@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&family=Ubuntu+Condensed&display=swap');
 @import "tailwindcss";
 :root{--navy:#111f27;--navy2:#1b3038;--ink:#17252b;--muted:#7d8987;--paper:#f5f2ec;--white:#fffefa;--line:#e7e2d8;--gold:#c7a77b;--teal:#3f786c;--blue:#668397;--rose:#a66d70}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c09a5e55;outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}
@@ -905,3 +905,66 @@ html,body,button,input,select,textarea{font-weight:500}
 @keyframes hotel-chat-pulse{50%{box-shadow:0 0 0 7px #7a2e1e20}}
 .hotel-chat-shell>footer{max-width:850px;margin:14px auto;color:#a28e83;font-size:9px;line-height:1.6}
 @media(max-width:600px){.hotel-chat-shell>header{height:60px}.hotel-chat-shell>header>span{margin-left:0}.hotel-chat-shell>header>a{font-size:10px}.hotel-chat-intro{margin-top:25px}.hotel-chat-messages{min-height:280px;max-height:48vh;padding:13px}.hotel-chat-message{max-width:96%}.hotel-chat-suggestions{padding:0 12px 12px}.hotel-chat-compose{padding:10px}.hotel-chat-compose>button{width:38px;height:38px}}
+
+/* QloApps-inspired back-office skin for HotelOS. Original CSS implementation. */
+:root{--qlo-ink:#363a41;--qlo-blue:#2eacce;--qlo-green:#72c279;--qlo-canvas:#eff1f2;--qlo-border:#d8dfe2;--qlo-muted:#8b969b;--qlo-panel:#fff;--qlo-sidebar:#363a41}
+html,body{background:var(--qlo-canvas);color:#555;font-family:"Open Sans",Helvetica,Arial,sans-serif;font-size:12px}
+.app-shell{background:var(--qlo-canvas);--navy:#363a41!important;--gold:#2eacce!important;--paper:#eff1f2!important}
+.app-shell:before{content:"";position:fixed;z-index:19;top:0;left:0;right:0;height:36px;background:#25292e}
+.sidebar{top:36px;bottom:0;width:210px;padding:0 0 12px;background:#363a41;border:0;border-radius:0;box-shadow:none;overflow-y:auto}
+.brand{height:55px;min-height:55px;padding:8px 12px 8px 15px;gap:8px;border-bottom:1px solid #4a4e54}
+.brand-mark{width:30px;height:30px;border-radius:3px;background:#2eacce;color:white;box-shadow:none;font:700 17px "Ubuntu Condensed",sans-serif}
+.brand b{font:400 18px "Ubuntu Condensed",sans-serif;letter-spacing:.3px;color:#fff}.brand b span{color:#2eacce}.brand small{font-size:8px;letter-spacing:1px;color:#aeb4b8}
+.property-select{margin:10px 7px 7px;width:calc(100% - 14px);padding:7px;background:#2d3137;border:1px solid #4a4e54;border-radius:3px}
+.property-select>i{width:27px;height:27px;border-radius:2px;background:#2eacce;color:#fff;font:700 12px "Open Sans"}
+.property-select b{font-size:11px}.property-select small{font-size:8px;color:#aeb4b8}
+.sidebar nav{padding-top:8px}.nav-group{margin:0 0 10px}.nav-label{padding:8px 13px 4px;color:#899198;font-size:9px;letter-spacing:.8px}
+.nav-item{height:34px;margin:0;padding:0 12px;border-radius:0;border-left:3px solid transparent;color:#c3c8cc;font-size:11px;font-weight:400;gap:9px}
+.nav-item svg{width:15px;height:15px;opacity:.85}.nav-item:hover{background:#292d32;color:#fff}
+.nav-item.active{background:#292d32;color:#fff;border-left-color:#2eacce;box-shadow:none;font-weight:700}.nav-item.active svg{color:#2eacce}
+.sidebar-bottom{padding:8px 10px 0;border-top:1px solid #4a4e54}.profile{border:0;padding-top:8px}.profile>i{width:27px;height:27px;border-radius:2px;background:#2eacce;color:#fff}.profile b{font-size:10px}.profile small{font-size:9px;color:#aeb4b8}
+.main{margin-left:210px;min-height:100vh;background:#eff1f2}
+.topbar{height:36px;min-height:36px;padding:0 14px;background:#25292e;color:#e8ecee;border:0;border-radius:0;box-shadow:none}
+.crumb{color:#aab1b5;font-size:10px}.crumb b{color:#fff;font-weight:600}.top-actions{gap:7px}.top-search{height:25px;padding:0 8px;background:#fff;border:0;border-radius:2px}.top-search input{font-size:10px;width:130px}.top-search kbd{display:none}
+.bell,.icon-btn{width:27px;height:27px;border:0;border-radius:2px;background:transparent;color:#d7dcdf}.bell:hover,.icon-btn:hover{background:#41464d;color:#fff}
+.top-divider{height:20px;background:#4a4e54}.user-avatar{width:24px;height:24px;border-radius:2px;background:#2eacce;color:#fff}.user-copy b{font-size:10px;color:#fff}.user-copy small{font-size:8px;color:#aeb4b8}.signout{color:#c4cbd0}
+.content{max-width:none;padding:17px 16px 58px;margin:0}.heading{align-items:center;margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #d9dfe2}
+.heading h1{font:400 25px/1.2 "Ubuntu Condensed",Helvetica,sans-serif;letter-spacing:0;color:#363a41;margin:3px 0}.heading p{font-size:11px;color:#7e898e}
+.eyebrow{font-size:9px;letter-spacing:.7px;color:#899398;font-weight:700}
+.btn{height:30px;padding:0 10px;border-radius:3px;font-size:11px;font-weight:600;box-shadow:none}.btn.gold{background:#2eacce;border:1px solid #2499b8;color:#fff;box-shadow:none}.btn.gold:hover{background:#2499b8;transform:none}.btn.outline{background:#fff;border:1px solid #cbd4d8;color:#555}.link-action{color:#2499b8;font-size:10px}
+.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}.metric{min-height:94px;padding:11px 12px;border:1px solid #d9dfe2;border-radius:3px;background:#fff;box-shadow:none}
+.metric-head{font-size:10px;color:#777}.metric-head i{width:26px;height:26px;border-radius:3px}.metric>strong{font:400 24px/1.2 "Ubuntu Condensed",sans-serif;color:#363a41;margin:8px 0 4px}.metric>small{font-size:9px;color:#929a9e}.metric>small b{color:#72a978}.metric-orb{display:none}
+.dashboard-grid{grid-template-columns:minmax(0,1.55fr) minmax(260px,.9fr);gap:10px;margin-bottom:10px}
+.panel{padding:14px 14px 12px;border:1px solid #d8dfe2;border-radius:3px;background:#fff;box-shadow:none}.panel-head{padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid #eceff0}
+.panel-head h3,.panel h3{font:400 16px/1.3 "Ubuntu Condensed",sans-serif;color:#444;letter-spacing:.1px;margin:2px 0 3px}.panel-head p,.muted{font-size:10px;color:#8b969b}.panel-head .eyebrow{font-size:8px;color:#929ca0}
+.guest-line{min-height:47px;padding:6px 0;border-bottom:1px solid #edf0f1}.guest-line:last-child{border-bottom:0}.avatar{width:29px;height:29px;border-radius:50%;background:#e8f5f8;color:#279dbd;font-size:10px}
+.guest-name b,.guest-time b{font-size:10px;color:#4c5559}.guest-name small,.guest-time small{font-size:9px;color:#929b9f}.status{border-radius:2px;padding:3px 6px;font-size:8px;font-weight:700}
+.occupancy{gap:12px}.donut{width:104px;height:104px;background:conic-gradient(#72c279 0 60%,#2eacce 60% 85%,#fbbb22 85% 95%,#d8dfe2 95%)}.donut>div{width:72px;height:72px;background:#fff}.donut b{font:400 19px "Ubuntu Condensed",sans-serif}
+.legend{gap:8px}.legend span{font-size:9px;color:#707a7f}.legend b{font-size:10px;color:#363a41}
+.task-count{padding:9px 0 12px}.task-count>b{font:400 24px "Ubuntu Condensed",sans-serif;color:#363a41}.task-count>span,.task-count>small{font-size:9px;color:#879196}.task-count>div{height:5px;border-radius:1px;background:#edf0f1}.task-count>div i{background:#72c279}
+.task-mini{padding:7px 0;border-bottom:1px solid #edf0f1;font-size:10px}.task-mini:last-child{border:0}
+.toolbar{margin:0 0 10px;padding:8px 10px;background:#fff;border:1px solid #d8dfe2;border-radius:3px}.filter-tabs{gap:2px}.filter-tabs button{padding:7px 10px;border:1px solid transparent;border-radius:2px;font-size:10px;color:#68747a}.filter-tabs button.selected{background:#e7f5f9;border-color:#b9e3ee;color:#238eaa}
+.search-box{height:29px;border-radius:2px;border-color:#cbd4d8}.search-box input{font-size:10px}.room-grid{gap:10px}.room-card{border:1px solid #d8dfe2;border-radius:3px;background:#fff;box-shadow:none;padding:12px}.room-art{height:90px;border-radius:2px;background:#edf3f5}.room-card h3{font:400 15px "Ubuntu Condensed",sans-serif}
+.table-panel{padding:0;overflow:hidden}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+table thead th{padding:9px 10px;background:#f5f7f8;border-bottom:1px solid #d8dfe2;color:#68747a;font-size:9px;font-weight:700;text-align:left;white-space:nowrap}
+table tbody td{padding:9px 10px;border-bottom:1px solid #e8edef;color:#596469;font-size:10px}table tbody tr:hover{background:#edf7fb}.table-foot{padding:9px 10px;color:#879196;font-size:9px}
+.stat-row{gap:10px}.stat{border-radius:3px;padding:12px}.stat>span{font-size:9px;color:#7c878c}.stat>b{font:400 24px "Ubuntu Condensed",sans-serif;color:#363a41}
+.modal,.modal-card{border-radius:4px}.modal-x{border-radius:2px}.mobile-taskbar{background:#363a41;border-top:1px solid #4b5056}.mobile-taskbar button,.mobile-taskbar a{color:#c7cdd0}.mobile-taskbar .active{color:#fff}
+.qlo-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.qlo-kpi{min-height:78px;padding:9px 11px;border:1px solid #d8dfe2;border-radius:3px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.qlo-kpi-label{font-size:9px;color:#7c878c;text-transform:uppercase;letter-spacing:.25px}.qlo-kpi-value{font:400 23px/1 "Ubuntu Condensed",sans-serif;color:#363a41}.qlo-kpi-foot{font-size:8px;color:#9aa3a7}
+.qlo-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.9fr);gap:10px;margin-bottom:10px}
+.qlo-panel{min-width:0;border:1px solid #d8dfe2;border-radius:3px;background:#fff;padding:0 12px 11px}
+.qlo-panel>header{height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -12px 8px;padding:0 12px;border-bottom:1px solid #e6eaec}
+.qlo-panel>header h3{margin:0;font:400 15px "Ubuntu Condensed",sans-serif;color:#454b4f;text-transform:uppercase}.qlo-panel>header small{font-size:8px;color:#8c979c}
+.qlo-panel .guest-line{min-height:40px}
+.qlo-operation-tabs{display:flex;gap:0;overflow:auto;border-bottom:1px solid #e1e6e8;margin:0 -12px 5px;padding:0 8px}
+.qlo-operation-tabs span{padding:7px 8px 6px;white-space:nowrap;color:#758187;font-size:9px;border-bottom:2px solid transparent}.qlo-operation-tabs span:first-child{color:#2499b8;border-bottom-color:#2eacce}
+.qlo-data-row{display:grid;grid-template-columns:1.2fr .7fr .8fr .7fr;gap:8px;align-items:center;min-height:36px;padding:5px 2px;border-bottom:1px solid #edf0f1;font-size:9px;color:#68747a}
+.qlo-data-row:last-child{border-bottom:0}.qlo-data-row b{font-size:9px;color:#41494d;font-weight:600}.qlo-data-row small{font-size:8px;color:#909a9f}
+.qlo-occupancy-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.qlo-occupancy-summary>div{padding:7px 5px;background:#f6f8f9;border:1px solid #e7ecee;border-radius:2px;text-align:center}
+.qlo-occupancy-summary b{display:block;font:400 18px "Ubuntu Condensed",sans-serif;color:#363a41}.qlo-occupancy-summary small{font-size:8px;color:#899499}
+.qlo-inline-empty{padding:15px 6px;text-align:center;color:#929da1;font-size:10px}
+@media(max-width:900px){.sidebar{width:210px;top:36px;transform:translateX(-100%);transition:transform .22s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{padding:0 10px}.content{padding:14px 10px 80px}.metric-grid,.qlo-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid,.qlo-dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.heading{align-items:flex-start;flex-direction:column;gap:8px}.heading h1{font-size:23px}.metric{min-height:82px;padding:9px}.metric>strong{font-size:21px}.panel{padding:11px}.top-actions .user-copy{display:none}.qlo-data-row{grid-template-columns:1fr .7fr .7fr}.qlo-data-row>*:last-child{display:none}}
