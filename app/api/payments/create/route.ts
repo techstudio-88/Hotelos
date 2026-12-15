@@ -28,7 +28,13 @@ export async function POST(request: Request) {
       if (!gatewayResponse.ok || !payload?.success || !payload?.data?.order_id) {
         return NextResponse.json({ error: "The payment gateway could not create an order.", detail: payload?.message ?? null }, { status: 502 });
       }
-      await supabase.from("payments").update({ gateway_order_id: payload.data.order_id, status: "pending" }).eq("id", payment.id);
+      const { error: saveOrderError } = await supabase.rpc("save_payment_gateway_order", {
+        p_payment_id: payment.id,
+        p_gateway_order_id: payload.data.order_id,
+      });
+      if (saveOrderError) {
+        return NextResponse.json({ error: "The gateway order was created, but HotelOS could not safely attach it to this payment." }, { status: 503 });
+      }
       return NextResponse.json({ mode: "gateway", order: payload.data, upiIntent: payload.data.upi_intent ?? payload.data.payment_url ?? null });
     }
 
