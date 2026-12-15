@@ -6,27 +6,23 @@ export async function POST(request: Request) {
     const supabase = await getSupabaseServerClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+
     const body = await request.json();
-    if (typeof body.reservationId !== "string") return NextResponse.json({ error: "reservationId is required." }, { status: 400 });
+    if (typeof body.reservationId !== "string") {
+      return NextResponse.json({ error: "reservationId is required." }, { status: 400 });
+    }
 
-    const { data: reservation, error: reservationError } = await supabase.from("reservations")
-      .select("id,property_id,total_amount,confirmation_code")
-      .eq("id", body.reservationId).single();
-    if (reservationError || !reservation) return NextResponse.json({ error: "Reservation not found or access denied." }, { status: 404 });
+    const { data: payment, error: paymentError } = await supabase.rpc("create_payment_intent", {
+      p_reservation_id: body.reservationId,
+    });
+    if (paymentError || !payment) {
+      return NextResponse.json({ error: paymentError?.message ?? "Could not create a payment record." }, { status: 400 });
+    }
 
-    const amount = Number(reservation.total_amount);
-    if (!Number.isFinite(amount) || amount <= 0) return NextResponse.json({ error: "Reservation has no payable balance." }, { status: 400 });
-    const { data: payment, error: insertError } = await supabase.from("payments").insert({
-      property_id: reservation.property_id,
-      reservation_id: reservation.id,
-      amount,
-      currency: "INR",
-      method: "upi",
-      status: "pending",
-      description: "Reservation " + reservation.confirmation_code,
-      created_by: user.id,
-    }).select("id,amount,currency,status").single();
-    if (insertError || !payment) return NextResponse.json({ error: "Could not create a payment record." }, { status: 400 });
+    const amount = Number(payment.amount);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return NextResponse.json({ error: "Reservation has no payable balance." }, { status: 400 });
+    }
 
     const base = process.env.UPI_GATEWAY_BASE_URL?.replace(/\/$/, "");
     const apiKey = process.env.UPI_GATEWAY_API_KEY;
@@ -40,16 +36,31 @@ export async function POST(request: Request) {
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload?.success || !payload?.data?.order_id) {
-        await supabase.from("payments").update({ status: "failed" }).eq("id", payment.id);
         return NextResponse.json({ error: "The external gateway could not create an order." }, { status: 502 });
       }
-      await supabase.from("payments").update({ gateway_order_id: payload.data.order_id }).eq("id", payment.id);
+      const { error: saveError } = await supabase.rpc("save_payment_gateway_order", {
+        p_payment_id: payment.id,
+        p_gateway_order_id: payload.data.order_id,
+      });
+      if (saveError) {
+        return NextResponse.json({ error: "The gateway order was created, but HotelOS could not safely attach it to the payment." }, { status: 503 });
+      }
       return NextResponse.json({ mode: "gateway", payment, order: payload.data });
     }
 
-    const vpa = process.env.NEXT_PUBLIC_UPI_ID ?? "8859985492@axl";
+    const { data: configuredUpi, error: upiError } = await supabase.rpc("get_property_upi_id", {
+      p_property_id: payment.property_id,
+    });
+    if (upiError) return NextResponse.json({ error: "Property merchant UPI settings could not be loaded." }, { status: 503 });
+    const vpa = typeof configuredUpi === "string" ? configuredUpi : "";
+    if (!vpa) {
+      return NextResponse.json({ error: "The property owner must configure the merchant UPI ID before collecting payments." }, { status: 503 });
+    }
+
     const payee = process.env.NEXT_PUBLIC_UPI_PAYEE_NAME ?? "HotelOS";
-    const upiIntent = "upi://pay?pa=" + encodeURIComponent(vpa) + "&pn=" + encodeURIComponent(payee) + "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("HotelOS " + reservation.confirmation_code) + "&tr=" + encodeURIComponent(payment.id);
+    const upiIntent = "upi://pay?pa=" + encodeURIComponent(vpa) + "&pn=" + encodeURIComponent(payee) +
+      "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent(payment.description ?? "HotelOS payment") +
+      "&tr=" + encodeURIComponent(payment.id);
     return NextResponse.json({ mode: "upi_manual_review", payment, upiIntent, vpa, payee });
   } catch {
     return NextResponse.json({ error: "Unable to start payment." }, { status: 500 });
